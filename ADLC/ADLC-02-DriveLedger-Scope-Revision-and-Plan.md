@@ -16,8 +16,8 @@
 | App data | Read from Drive each time | **Local-first**: IndexedDB in the browser, synced to Drive |
 | New features | None | **Warranty tracking and reminders** |
 | Code design | Not decided | **MVVM with layers** (see ADLC-03) |
-| Users | Not decided | **One person**, one currency |
-| First bank | Not decided | **ANZ** |
+| Users and currency | Not decided | **One person**. **One currency per account** (for example NZD and HKD) |
+| Test banks | Not decided | **ANZ (NZ, NZD)** and **a Hong Kong bank (HKD)** |
 | Duplicate check | Hash and per-transaction check | **Import log with first and last record, file hash, then each row** (see section 4) |
 | Local data | Not encrypted | **Encrypted from version 1** (see section 7) |
 | Warranty receipts | Part of the same upload flow | **Separate function**, own Drive folder (see section 5) |
@@ -95,6 +95,13 @@ Calendar events need the `calendar.events` permission. This is a **sensitive** G
 - Sync is **not a backup**. Keep the manual backup.
 - Details are in ADLC-03.
 
+### Currency
+
+- Each **account** has one currency (for example `NZD` for ANZ and `HKD` for the Hong Kong bank).
+- A statement is read in the currency of the account the user picks. Transactions do not store their own currency.
+- Reports and the dashboard **group totals by currency**. The app never adds NZD and HKD together. There is no exchange-rate conversion in version 1.
+- Transfers between accounts with different currencies are not supported in version 1.
+
 ### Local encryption (from version 1)
 
 - The user makes a **passphrase** the first time. The app turns it into a key with PBKDF2 (Web Crypto API). Records are encrypted with AES-GCM before they go into IndexedDB.
@@ -112,7 +119,7 @@ Calendar events need the `calendar.events` permission. This is a **sensitive** G
 | M1 | App skeleton | PWA, encrypted IndexedDB, unlock screen, MVVM layers, manual transaction CRUD | User can unlock the app, then add and edit transactions offline |
 | M2 | Sync | Google sign-in, Drive read/write, merge, outbox | Two devices stay in sync; offline changes upload later |
 | M3 | Backup and reports | ZIP backup, restore, monthly and category reports | Backup then restore gives identical data |
-| M4 | Statement import | pdf.js reader, ANZ bank profile, balance check, import log, duplicate rules, CSV | Same file twice adds nothing; balance check passes on ANZ samples |
+| M4 | Statement import | pdf.js reader, ANZ and Hong Kong bank profiles, balance check, import log, duplicate rules, CSV | Same file twice adds nothing; balance check passes on samples from both banks |
 | M5 | Warranty (separate feature) and reminders | Warranty CRUD, receipt upload to Drive, warranty table, Calendar events, `.ics`, expiry review and file removal | Edit or delete a warranty updates its Calendar event and receipt file |
 | M6 | Extras | Second bank, optional AI, Google verification, Play Store review | Decided after M5 |
 
@@ -131,8 +138,8 @@ Write a short ADLC report after each milestone: what was tested, decisions made,
 
 ## 10. Decisions from the owner (2026-12-01)
 
-1. One person. One currency.
-2. First bank: **ANZ**.
+1. One person. Each account has its own currency (NZD and HKD for the first tests). Reports never add different currencies together.
+2. Test banks: **ANZ** (New Zealand, NZD) and a **Hong Kong bank** (HKD).
 3. Duplicate rule: log every upload with its first and last transaction. A match blocks saving (see section 4).
 4. Local data is **encrypted from version 1**.
 5. Dexie, Zustand and Recharts are accepted.
@@ -141,7 +148,7 @@ Write a short ADLC report after each milestone: what was tested, decisions made,
 
 ## 11. Open questions
 
-1. Which currency code, and is the ANZ account from New Zealand or Australia?
-2. Can you share one or two **masked** ANZ sample statement PDFs?
+1. What is the name of the Hong Kong bank?
+2. Can you share one or two **masked** sample statement PDFs from each bank (ANZ and the Hong Kong bank)?
 3. Should the Drive copy also be encrypted? (Default now: no.)
 4. Is Google Calendar plus `.ics` OK for reminders?

@@ -11,7 +11,8 @@ Your data stays in **your own Google Drive folder**. No company database holds i
 ## What it will do
 
 - **Track spending.** Add, edit, search and group transactions by category. See monthly and category reports.
-- **Import bank statements.** Upload a PDF (or CSV) statement. The app reads it in your browser. No AI is needed. ANZ is the first supported bank. Duplicate files are blocked.
+- **Import bank statements.** Upload a PDF (or CSV) statement. The app reads it in your browser. No AI is needed. ANZ (New Zealand) and a Hong Kong bank are the first supported banks. Duplicate files are blocked.
+- **Many currencies.** Each account has its own currency (for example NZD and HKD). Totals are never mixed across currencies.
 - **Check the numbers.** Every import must pass a balance check before it is saved: `opening balance + money in − money out = closing balance`.
 - **Track warranties.** Enter a product, purchase date and warranty length. Upload the receipt (PDF or image) to a Drive folder. Get a reminder before it ends, then choose if the receipt file is removed.
 - **Work offline.** Data is saved in the browser first (IndexedDB) and synced to Google Drive in the background.

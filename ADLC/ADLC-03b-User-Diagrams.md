@@ -82,7 +82,7 @@ flowchart TD
     D2 --> E{"DriveLedger folder exists?"}
     E -->|Yes| F["Download config and monthly data to the device"]
     E -->|No| G["Create the folder and starter config"]
-    G --> H["Set currency, accounts, default categories"]
+    G --> H["Set up accounts (each with a currency) and default categories"]
     F --> I["Open the home screen"]
     H --> I
     I --> J["Ask for persistent storage and suggest installing the PWA"]
@@ -232,17 +232,17 @@ sequenceDiagram
 |---|---|---|
 | Sign in and intro | Google sign-in, PWA install hint | `useAuthViewModel` |
 | Unlock | Passphrase entry, auto-lock | `useUnlockViewModel` |
-| Dashboard | This month's money in and out, category split, warranties ending soon, sync status | `useDashboardViewModel` |
+| Dashboard | This month's money in and out (grouped by currency), category split, warranties ending soon, sync status | `useDashboardViewModel` |
 | Transactions | Filter, search, add, edit | `useTransactionListViewModel` |
 | Import | File pick, password, preview, check result, confirm | `useImportViewModel` |
 | Reports | Monthly trend, category analysis | `useReportViewModel` |
 | Warranty | List by end date, details, receipt, reminders, clean-up | `useWarrantyViewModel` |
-| Settings | Accounts, categories, currency, backup and restore, AI options, sign out and clear data | `useSettingsViewModel` |
+| Settings | Accounts (with currency), categories, backup and restore, AI options, sign out and clear data | `useSettingsViewModel` |
 | Sync status | Unsynced items, conflict log, retry | `useSyncStatusViewModel` |
 
 ## 6. Decisions and open questions
 
-**Decided:** one person and one Drive folder; one currency; ANZ first; encrypted local data; no budget feature for now.
+**Decided:** one person and one Drive folder; one currency per account (NZD and HKD for the tests); ANZ and a Hong Kong bank first; encrypted local data; no budget feature for now.
 
 **Open:**
 1. Which reports are needed? (Monthly, yearly, by category, by account.)

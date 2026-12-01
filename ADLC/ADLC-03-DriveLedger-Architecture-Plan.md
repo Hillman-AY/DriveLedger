@@ -217,6 +217,14 @@ DriveLedger/
 - **Backup:** ZIP files can be encrypted with the same passphrase (optional).
 - **Limit:** this protects data on a lost or shared device. It does not protect against bad code that runs inside the app, so keep the strict CSP and few dependencies.
 
+### 6.2 Currency
+
+- Each **account** has one currency (ISO 4217 code, for example `NZD` or `HKD`). All transactions and import balances of that account use this currency.
+- Transactions have **no** currency field. They use the currency of their account. A statement is read in the currency of the account the user picks.
+- `amountMinor` uses the minor unit of the currency (for most currencies this is cents with 2 decimals; some currencies have 0 or 3). The shared money helper reads the number of decimals from the currency code.
+- **Reports and the dashboard group totals by currency.** The app never adds different currencies together. There is no exchange-rate conversion in version 1.
+- Transfers between accounts with different currencies are not supported in version 1.
+
 ## 7. Sync engine
 
 ### Rules
@@ -298,7 +306,7 @@ flowchart LR
 - **Import log:** every upload adds a row with the file name, the first and last transaction, the statement dates and the file hash.
 - **Duplicate rule:** if the first and last transaction match an earlier import, or the file hash matches, the file is marked **duplicate**. Nothing is saved. The attempt stays in the log.
 - **Overlap rule:** a single transaction that already exists is marked as a duplicate row and cannot be saved.
-- **First bank profile:** ANZ. Other banks come later.
+- **First bank profiles:** ANZ (New Zealand, NZD) and a Hong Kong bank (HKD). Other banks come later. Each profile has a default currency that must match the account.
 - Each import saves a `parserVersion`.
 
 ## 9. Warranty and reminders
@@ -412,9 +420,9 @@ driveledger/
 | ADR-10 | **MVVM with layered (clean) architecture** | Fits React; testable; easy to reuse later | More files and interfaces to write |
 | ADR-11 | Encrypt local data with a passphrase (AES-GCM, PBKDF2) | Protects data on a lost or shared device | Unlock step; records found by `id` and `month` only; sync only when unlocked |
 | ADR-12 | Duplicate check uses an import log, first and last record, and file hash | Simple and visible to the user | Partial overlaps need the per-row check |
-| ADR-13 | One person and one currency | Simpler model: no currency field on records | Many currencies need a later change |
+| ADR-13 | One person; **one currency per account**, no conversion | Statements are in the account's currency; no exchange-rate data is needed | Totals are grouped by currency; transfers between currencies are not supported yet |
 | ADR-14 | Warranty is a separate feature with its own Drive folder | Different data and flow from statements | Some extra code |
-| ADR-15 | First bank profile is ANZ | Owner's bank | Needs masked samples to build |
+| ADR-15 | First two bank profiles: ANZ (New Zealand) and a Hong Kong bank | Owner's test accounts | Needs masked samples from both banks |
 
 ## 16. Effect on milestones
 
@@ -422,6 +430,6 @@ M1 builds the MVVM skeleton, the encrypted local database and the unlock screen.
 
 ## 17. Open questions
 
-1. Which currency code, and is the ANZ account from New Zealand or Australia?
+1. What is the name of the Hong Kong bank?
 2. Should the Drive copy also be encrypted? (Default: no, see section 6.1.)
 3. Is last-write-wins enough? (Assumed yes for one person. No conflict screen in version 1.)

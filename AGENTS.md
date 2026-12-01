@@ -32,7 +32,7 @@ DriveLedger is a web app (React + TypeScript + Vite, PWA) to manage personal spe
 10. **Local data is encrypted.** Records in IndexedDB are encrypted with a key made from the user's passphrase. The key stays in memory only.
 11. **Statement import and warranty are separate features.** Do not share their upload flows. Warranty receipts are only stored, never read.
 12. **Duplicate imports are blocked.** Log every upload with its first and last transaction. A match with an earlier import means "duplicate": do not save.
-13. **One person, one currency.** The currency is in `config.baseCurrency`. Records have no currency field.
+13. **One person. One currency per account.** Each account has a currency code (for example NZD or HKD). Transactions have no currency field. Never add different currencies together. No exchange-rate conversion in version 1.
 14. **Big decisions are in ADLC-03 section 15.** Do not change them without asking the owner.
 
 ## 4. Code style

@@ -22,7 +22,7 @@ erDiagram
     CONFIG {
         string id PK "fixed value: config"
         int schemaVersion
-        string baseCurrency
+        string defaultCurrency "default for new accounts"
         string locale
         string timezone
         datetime updatedAt
@@ -32,6 +32,7 @@ erDiagram
         string id PK
         string name
         string type "bank, credit_card, cash, ewallet"
+        string currency "ISO 4217 code, for example NZD or HKD"
         string bankProfileId "which bank profile reads its PDFs"
         boolean archived
         datetime createdAt
@@ -98,6 +99,7 @@ erDiagram
         int warrantyMonths
         date expiryDate "calculated by the app"
         int amountMinor
+        string currency "ISO 4217 code of the purchase"
         string serialNo
         string notes
         string status "active, expired, claimed, archived"
@@ -212,7 +214,8 @@ Keeping the entity, the stored shape and the display shape separate means a stor
 - **`id`:** UUID v4, made on the device. It works offline and does not clash.
 - **Time:** ISO 8601 in UTC. **`date`** is a calendar date without a time zone (`YYYY-MM-DD`).
 - **Delete:** soft delete with `deletedAt` (tombstone). Remove tombstones after about 90 days.
-- **Money:** `amountMinor` is an integer in the smallest unit (for example cents). Expenses are negative.
+- **Money:** `amountMinor` is an integer in the smallest unit of the account's currency (for example cents). Expenses are negative.
+- **Currency:** each account has one currency (ISO 4217). Transaction amounts and import balances are in that currency.
 - **Schema version:** every Drive file has `schemaVersion`. Check it with `zod` on load and migrate if needed.
 - **Local encryption:** in IndexedDB, each record is stored as `{ id, month, updatedAt, iv, ciphertext }`. Only these plain fields are indexed. All other fields are inside the ciphertext (see ADLC-03 section 6.1). The Drive JSON stays plain in version 1.
 
@@ -258,5 +261,5 @@ The amount and merchant are sample values only.
 
 1. **Month is not an entity.** It is only a file key made from `date`.
 2. **Transfers between accounts:** version 1 uses two transactions (one out, one in) with a `transfer` category. A `linkedTransactionId` can be added later.
-3. **One currency:** the whole ledger uses `config.baseCurrency`. Records have no currency field.
+3. **One currency per account:** a transaction uses the currency of its account. Transactions have no currency field. Reports group totals by currency and never add different currencies together.
 4. **One Drive folder is one ledger.** There is no multi-user permission model yet.

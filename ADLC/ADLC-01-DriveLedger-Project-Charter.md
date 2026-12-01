@@ -96,10 +96,10 @@ DriveLedger is a **web app** to manage personal or household spending.
 ## 8. Decisions from the owner (2026-12-01)
 
 1. **One person** uses the app. One Drive folder is one ledger.
-2. **One currency** for the whole ledger.
-3. **ANZ** is the first bank to support.
+2. **One currency per account.** Each account has its own currency. The first test accounts are NZD (ANZ, New Zealand) and HKD (a Hong Kong bank).
+3. **Two test banks:** ANZ (New Zealand, NZD) and a Hong Kong bank (HKD).
 4. Local data is **encrypted from version 1**.
 
 ## 9. Open questions
 
-1. Which currency code (for example NZD or AUD), and is the ANZ account from New Zealand or Australia?
+1. What is the name of the Hong Kong bank?

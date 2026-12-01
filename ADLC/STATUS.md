@@ -10,11 +10,11 @@
 
 | ID | Name | State |
 |---|---|---|
-| M0 | Requirements and design | In progress (waiting for ANZ sample PDFs) |
+| M0 | Requirements and design | In progress (waiting for sample PDFs from both banks) |
 | M1 | App skeleton (PWA, encrypted IndexedDB, unlock screen, MVVM layers, manual transactions) | Not started |
 | M2 | Google sign-in and Drive sync | Not started |
 | M3 | Backup, restore and reports | Not started |
-| M4 | PDF and CSV import (ANZ first), import log, duplicate check | Not started |
+| M4 | PDF and CSV import (ANZ and a Hong Kong bank), import log, duplicate check | Not started |
 | M5 | Warranty feature (separate), receipt upload, reminders | Not started |
 | M6 | Extras (more banks, optional AI, verification) | Not started |
 
@@ -29,8 +29,8 @@
 | # | Decision |
 |---|---|
 | 1 | **One person.** One Drive folder is one ledger. |
-| 2 | **One currency** for the whole ledger. Records have no currency field. |
-| 3 | **ANZ** is the first bank profile. |
+| 2 | **One currency per account.** Test accounts: NZD (ANZ, New Zealand) and HKD (a Hong Kong bank). Transactions use the currency of their account. Totals are grouped by currency and never added together. |
+| 3 | **Two test banks:** ANZ (New Zealand) and a Hong Kong bank. Each gets its own bank profile. |
 | 4 | **Duplicate rule:** every upload is written to an import log with the file name, the first transaction and the last transaction. If the first and last transaction match an earlier import (or the file hash matches), the file is marked **duplicate** and nothing is saved. |
 | 5 | **Local data is encrypted from version 1** (passphrase, Web Crypto, AES-GCM). |
 | 6 | Dexie, Zustand and Recharts are accepted. |
@@ -40,20 +40,21 @@ Assumed (not yet confirmed): sync conflicts use last-write-wins, with no conflic
 
 ## Next steps
 
-1. Owner shares one or two **masked ANZ sample statement PDFs** and says which country (New Zealand or Australia) and which currency.
-2. Design the ANZ bank profile and its tests.
+1. Owner shares one or two **masked sample statement PDFs** from each bank (ANZ New Zealand and the Hong Kong bank) and tells the name of the Hong Kong bank.
+2. Design the two bank profiles and their tests.
 3. Start M1: create the Vite project, lint, tests and the folder layout from AGENTS.md. Build the encrypted database and unlock screen first.
 4. Add the GitHub Actions workflow from ADLC-04.
 
 ## Open questions
 
-1. Which currency code, and is the ANZ account from New Zealand or Australia?
+1. What is the name of the Hong Kong bank?
 2. Should the Drive copy also be encrypted? (Default now: no. See ADLC-03 section 6.1.)
 3. Is Google Calendar plus an `.ics` file OK for reminders?
 
 ## Known risks to watch
 
 - Bank PDF layouts change over time.
+- Hong Kong statements may contain Chinese text. The bank profile may need keywords in both languages. Check this with the real sample.
 - Google Calendar permission is "sensitive". In Testing mode, tokens may expire after about 7 days. Check Google's latest rules.
 - Background sync is not reliable when the app is closed (no server to renew tokens, and iOS has no Background Sync).
 - Sync runs only while the app is unlocked, because the app needs the key.
@@ -69,7 +70,7 @@ Assumed (not yet confirmed): sync conflicts use last-write-wins, with no conflic
 | 2026-12-01 | Use MVVM with layers. |
 | 2026-12-01 | Use React + Vite (not Next.js). Host on GitHub Pages. |
 | 2026-12-01 | AI is optional and off by default. |
-| 2026-12-01 | One person, one currency, ANZ first. |
+| 2026-12-01 | One person; one currency per account; ANZ and a Hong Kong bank as test banks. |
 | 2026-12-01 | Encrypt local data from version 1. |
 | 2026-12-01 | Duplicate check uses first and last record, file hash, then each row. |
 | 2026-12-01 | Warranty is a separate feature with its own Drive folder. |
