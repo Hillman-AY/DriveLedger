@@ -26,10 +26,14 @@ DriveLedger is a web app (React + TypeScript + Vite, PWA) to manage personal spe
 4. **Money is an integer** in the smallest unit (for example cents). Expenses are negative. Format only when showing.
 5. **Balance check before saving an import:** `opening + money in − money out = closing`. If it fails, do not save.
 6. **MVVM with layers.** View → ViewModel → Domain → Data. The **Domain layer must not import** React, Dexie, pdf.js or Google libraries.
-7. **No automatic permanent delete.** Ask the user first. Move files to the Drive trash.
+7. **No automatic delete.** Always ask the user first. The default is the Drive trash. Permanent delete only if the user chooses "Delete forever" in the confirm dialog.
 8. **Tokens and PDF passwords stay in memory only.** Do not write them to disk or storage.
 9. **AI is optional and off by default.** Core features must work without AI.
-10. **Big decisions are in ADLC-03 section 15.** Do not change them without asking the owner.
+10. **Local data is encrypted.** Records in IndexedDB are encrypted with a key made from the user's passphrase. The key stays in memory only.
+11. **Statement import and warranty are separate features.** Do not share their upload flows. Warranty receipts are only stored, never read.
+12. **Duplicate imports are blocked.** Log every upload with its first and last transaction. A match with an earlier import means "duplicate": do not save.
+13. **One person, one currency.** The currency is in `config.baseCurrency`. Records have no currency field.
+14. **Big decisions are in ADLC-03 section 15.** Do not change them without asking the owner.
 
 ## 4. Code style
 
@@ -48,7 +52,7 @@ src/
   presentation/   views/ (components) and viewmodels/ (hooks, stores)
   domain/         entities/, usecases/, services/, repositories/ (interfaces)
   data/           local/, remote/, repositories/, sync/, mappers/
-  infrastructure/ pdf/, profiles/, ai/, backup/, pwa/
+  infrastructure/ pdf/, profiles/, ai/, backup/, crypto/, pwa/
   shared/         Result, errors, date and money helpers
 tests/            unit/, integration/, e2e/, fixtures/
 ```

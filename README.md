@@ -11,16 +11,17 @@ Your data stays in **your own Google Drive folder**. No company database holds i
 ## What it will do
 
 - **Track spending.** Add, edit, search and group transactions by category. See monthly and category reports.
-- **Import bank statements.** Upload a PDF (or CSV) statement. The app reads it in your browser. No AI is needed.
+- **Import bank statements.** Upload a PDF (or CSV) statement. The app reads it in your browser. No AI is needed. ANZ is the first supported bank. Duplicate files are blocked.
 - **Check the numbers.** Every import must pass a balance check before it is saved: `opening balance + money in − money out = closing balance`.
-- **Track warranties.** Enter a product, purchase date and warranty length. Get a reminder before it ends.
+- **Track warranties.** Enter a product, purchase date and warranty length. Upload the receipt (PDF or image) to a Drive folder. Get a reminder before it ends, then choose if the receipt file is removed.
 - **Work offline.** Data is saved in the browser first (IndexedDB) and synced to Google Drive in the background.
+- **Encrypt local data.** Data in your browser is encrypted with your passphrase.
 - **Back up by hand.** Export everything to a ZIP file and restore it later.
 - **Install like an app.** It is a PWA (Progressive Web App), so it can be installed on a computer and later on a phone.
 
 ## Privacy
 
-- Your data lives in your browser and in **your own** Google Drive folder.
+- Your data lives in your browser (encrypted with your passphrase) and in **your own** Google Drive folder.
 - The app asks only for the `drive.file` permission (and Google Calendar only if you want reminders).
 - PDF statements are read **inside your browser**. The file is not uploaded anywhere. The app saves only a file hash to stop duplicate imports.
 - AI is **off by default**. It is an optional fallback for scanned PDFs, and you must turn it on.

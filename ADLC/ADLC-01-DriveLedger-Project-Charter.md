@@ -57,6 +57,7 @@ DriveLedger is a **web app** to manage personal or household spending.
 2. **No backend server.** The app is only static files. The hosting service never sees user data.
 3. **Rules first, AI optional.** PDF reading uses rules and a balance check. AI is an optional extra.
 4. **Check before saving money data.** Every import must pass a balance check and the user must confirm it.
+5. **Encrypted local data.** Data in the browser is encrypted with the user's passphrase.
 
 ## 5. Risks
 
@@ -92,9 +93,13 @@ DriveLedger is a **web app** to manage personal or household spending.
 | Tombstone | A mark that says "this record was deleted" |
 | MVVM | A way to split code into View, ViewModel and Model |
 
-## 8. Open questions
+## 8. Decisions from the owner (2026-12-01)
 
-1. Is the name **DriveLedger** OK?
-2. One currency or many?
-3. One person, or a family sharing one Drive folder?
-4. Which bank will be supported first?
+1. **One person** uses the app. One Drive folder is one ledger.
+2. **One currency** for the whole ledger.
+3. **ANZ** is the first bank to support.
+4. Local data is **encrypted from version 1**.
+
+## 9. Open questions
+
+1. Which currency code (for example NZD or AUD), and is the ANZ account from New Zealand or Australia?

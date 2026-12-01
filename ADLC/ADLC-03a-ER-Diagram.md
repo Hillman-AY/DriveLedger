@@ -32,7 +32,6 @@ erDiagram
         string id PK
         string name
         string type "bank, credit_card, cash, ewallet"
-        string currency
         string bankProfileId "which bank profile reads its PDFs"
         boolean archived
         datetime createdAt
@@ -59,7 +58,6 @@ erDiagram
         date date
         string month "YYYY-MM, chooses the Drive file"
         int amountMinor "signed integer, expense is negative"
-        string currency
         string description
         string merchant
         string notes
@@ -75,7 +73,11 @@ erDiagram
         string id PK
         string accountId FK
         string fileHash "SHA-256; the file is not saved"
-        string fileName
+        string fileName "name of the uploaded PDF"
+        string firstTxKey "dedupeKey of the first transaction"
+        string lastTxKey "dedupeKey of the last transaction"
+        string status "imported or duplicate_blocked"
+        string duplicateOfImportId "set when blocked"
         date periodStart
         date periodEnd
         int openingBalanceMinor
@@ -96,7 +98,6 @@ erDiagram
         int warrantyMonths
         date expiryDate "calculated by the app"
         int amountMinor
-        string currency
         string serialNo
         string notes
         string status "active, expired, claimed, archived"
@@ -120,6 +121,7 @@ erDiagram
         string id PK
         string warrantyId FK
         string driveFileId
+        string fileName "purchase date_product_ends-end date.ext"
         string mimeType
         int sizeBytes
         string sha256
@@ -212,12 +214,13 @@ Keeping the entity, the stored shape and the display shape separate means a stor
 - **Delete:** soft delete with `deletedAt` (tombstone). Remove tombstones after about 90 days.
 - **Money:** `amountMinor` is an integer in the smallest unit (for example cents). Expenses are negative.
 - **Schema version:** every Drive file has `schemaVersion`. Check it with `zod` on load and migrate if needed.
+- **Local encryption:** in IndexedDB, each record is stored as `{ id, month, updatedAt, iv, ciphertext }`. Only these plain fields are indexed. All other fields are inside the ciphertext (see ADLC-03 section 6.1). The Drive JSON stays plain in version 1.
 
 ### Constraints and indexes
 | Entity | Rules | Indexes |
 |---|---|---|
 | TRANSACTION | `month` equals the month of `date`; `accountId` must exist; `dedupeKey` is unique inside one account (checked on import) | `[month]`, `[accountId+date]`, `[categoryId]`, `[dedupeKey]` |
-| IMPORT_RECORD | `fileHash` is unique (stops repeat imports) | `[fileHash]`, `[accountId+periodEnd]` |
+| IMPORT_RECORD | `fileHash` is unique among rows with `status = imported`. A file whose first and last transaction match an earlier import is saved only as a log row with `status = duplicate_blocked` and no transactions. | `[fileHash]`, `[firstTxKey+lastTxKey]`, `[accountId+periodEnd]` |
 | WARRANTY | `expiryDate` = `purchaseDate` + `warrantyMonths` (if the day does not exist, use the last day of that month); `warrantyMonths` > 0 | `[expiryDate]`, `[status]` |
 | REMINDER | `remindOn` is on or before the warranty `expiryDate` | `[warrantyId]`, `[state+remindOn]` |
 | CATEGORY | `kind` matches the parent; no loops | `[parentId]` |
@@ -237,7 +240,6 @@ Keeping the entity, the stored shape and the display shape separate means a stor
       "date": "2026-11-05",
       "month": "2026-11",
       "amountMinor": -4590,
-      "currency": "NZD",
       "description": "SUPERMARKET 1234",
       "merchant": "Supermarket",
       "source": "pdf",
@@ -250,11 +252,11 @@ Keeping the entity, the stored shape and the display shape separate means a stor
   ]
 }
 ```
-The amount, currency and merchant are sample values only.
+The amount and merchant are sample values only.
 
 ## 6. Design notes
 
 1. **Month is not an entity.** It is only a file key made from `date`.
 2. **Transfers between accounts:** version 1 uses two transactions (one out, one in) with a `transfer` category. A `linkedTransactionId` can be added later.
-3. **Many currencies:** the `currency` field is ready. Exchange rates and report totals are not decided yet (see ADLC-03 open questions).
+3. **One currency:** the whole ledger uses `config.baseCurrency`. Records have no currency field.
 4. **One Drive folder is one ledger.** There is no multi-user permission model yet.

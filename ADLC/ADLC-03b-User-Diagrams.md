@@ -37,7 +37,7 @@ flowchart LR
         end
         subgraph War["Warranty"]
             UC10["Add a warranty"]
-            UC11["Keep the receipt (optional)"]
+            UC11["Upload a warranty receipt (PDF or image)"]
             UC12["See warranties that end soon"]
             UC13["Get an expiry reminder"]
             UC14["Review and clean up ended warranties"]
@@ -47,13 +47,14 @@ flowchart LR
             UC16["Make a manual backup"]
             UC17["Restore a backup"]
             UC18["Sign out and clear local data"]
+            UC19["Unlock the app with the passphrase"]
         end
     end
 
     User --> UC1 & UC2 & UC3
     User --> UC4 & UC5 & UC6 & UC8 & UC9
     User --> UC10 & UC12 & UC14
-    User --> UC15 & UC16 & UC17 & UC18
+    User --> UC15 & UC16 & UC17 & UC18 & UC19
 
     UC5 -.->|include| UC7
     UC6 -.->|include| UC7
@@ -77,7 +78,8 @@ flowchart TD
     A["Open the web address"] --> B["Show intro and install hint<br/>(iOS: how to Add to Home Screen)"]
     B --> C["Press Sign in with Google"]
     C --> D["Allow Drive access (drive.file)"]
-    D --> E{"DriveLedger folder exists?"}
+    D --> D2["Create a passphrase for local encryption"]
+    D2 --> E{"DriveLedger folder exists?"}
     E -->|Yes| F["Download config and monthly data to the device"]
     E -->|No| G["Create the folder and starter config"]
     G --> H["Set currency, accounts, default categories"]
@@ -89,7 +91,7 @@ flowchart TD
 ### 3.2 Daily use
 ```mermaid
 flowchart TD
-    A["Open the app (fast, uses local data)"] --> B["Check Drive for updates in the background"]
+    A["Open the app and unlock with the passphrase<br/>(then fast, uses local data)"] --> B["Check Drive for updates in the background"]
     A --> C["Add a transaction"]
     C --> D["Enter date, amount, category, note"]
     D --> E["Save: screen updates at once"]
@@ -111,30 +113,33 @@ flowchart TD
     E -->|Reader failed| X2["Message: bank format not supported or layout changed"]
     E -->|Yes| F["Balance check"]
     F -->|Fails| G["Show the difference.<br/>User can fix rows or cancel."]
-    F -->|Passes| H["Show preview table<br/>and mark duplicates"]
+    F -->|Passes| DUP{"Same file? Same hash, or same first and last transaction?"}
+    DUP -->|Yes| X3["Mark as duplicate. Do not save. Log the upload."]
+    DUP -->|No| H["Show preview table<br/>and mark repeated rows"]
     G --> H
     H --> I["User changes categories and removes rows"]
     I --> J["User confirms"]
     J --> K["Save import log (hash only) and sync"]
 ```
 
-### 3.4 Warranty from add to clean-up
+### 3.4 Warranty from add to clean-up (separate from statement import)
 ```mermaid
 flowchart TD
-    A["Add a warranty"] --> B["Enter product, purchase date, months<br/>(link to a transaction if wanted)"]
+    A["Open the Warranty screen"] --> B["Add a warranty:<br/>product, purchase date, months"]
     B --> C["App calculates the end date"]
-    C --> D{"Keep the receipt?"}
-    D -->|Yes| E["Upload to warranty-receipts/"]
-    D -->|No| F["Save details only"]
-    E --> G["Create reminders"]
-    F --> G
-    G --> H["Calendar event, .ics file or in-app reminder"]
-    H --> I["Reminders 90, 30 and 7 days before"]
-    I --> J["Next app open after the end date"]
-    J --> K["Show the ended list"]
-    K --> L{"User agrees to clean up?"}
-    L -->|Yes| M["Receipt goes to Drive trash (can restore)<br/>Warranty becomes archived"]
-    L -->|No| N["Keep it. Ask again later."]
+    C --> D{"Upload a receipt?"}
+    D -->|Yes| E["Pick any file (PDF or image)<br/>and mark it as a warranty receipt"]
+    E --> F["Save to Drive warranty-receipts/<br/>name: purchase date, product, end date"]
+    D -->|No| G["Save details only"]
+    F --> H["Add a row to the warranty table"]
+    G --> H
+    H --> I["Create reminders<br/>(Calendar event, .ics file, in-app)"]
+    I --> J["Reminders 90, 30 and 7 days before the end"]
+    J --> K["Next app open after the end date"]
+    K --> L["Show the ended items"]
+    L --> M{"Remove the receipt file?"}
+    M -->|Yes| N["Remove from Google Drive<br/>(trash by default, or Delete forever)<br/>Warranty becomes archived"]
+    M -->|No| O["Keep it. Ask again later."]
 ```
 
 ### 3.5 Backup and restore
@@ -226,6 +231,7 @@ sequenceDiagram
 | Screen | Main content | ViewModel |
 |---|---|---|
 | Sign in and intro | Google sign-in, PWA install hint | `useAuthViewModel` |
+| Unlock | Passphrase entry, auto-lock | `useUnlockViewModel` |
 | Dashboard | This month's money in and out, category split, warranties ending soon, sync status | `useDashboardViewModel` |
 | Transactions | Filter, search, add, edit | `useTransactionListViewModel` |
 | Import | File pick, password, preview, check result, confirm | `useImportViewModel` |
@@ -234,8 +240,9 @@ sequenceDiagram
 | Settings | Accounts, categories, currency, backup and restore, AI options, sign out and clear data | `useSettingsViewModel` |
 | Sync status | Unsynced items, conflict log, retry | `useSyncStatusViewModel` |
 
-## 6. Open questions
+## 6. Decisions and open questions
 
-1. Will family members share one Drive folder? (This raises the chance of edit conflicts.)
-2. Which reports are needed? (Monthly, yearly, by category, by account.)
-3. Do you want a budget feature? It is not in scope now.
+**Decided:** one person and one Drive folder; one currency; ANZ first; encrypted local data; no budget feature for now.
+
+**Open:**
+1. Which reports are needed? (Monthly, yearly, by category, by account.)

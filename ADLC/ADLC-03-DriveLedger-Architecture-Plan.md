@@ -15,6 +15,8 @@
 5. **Check money data.** Every import passes a balance check and user confirmation.
 6. **Sync is not backup.** Keep a separate manual backup.
 7. **Clean code.** Use MVVM, layers, SOLID, and tests (see sections 3 and 4).
+8. **Encrypt local data.** Records in IndexedDB are encrypted. The key stays in memory.
+9. **Separate features.** Statement import and warranty are two different features. They have their own screens, use cases and Drive folders.
 
 ## 2. System overview
 
@@ -181,12 +183,13 @@ sequenceDiagram
 | Charts | Recharts | Simple charts |
 | Tests | Vitest, Testing Library, Playwright | Unit, component, end-to-end |
 | Sign-in | Google Identity Services | Works without a server |
+| Encryption | Web Crypto API (PBKDF2 + AES-GCM) | Built into the browser, no extra library |
 
 ## 6. Data layers
 
 | Place | What is stored | Role |
 |---|---|---|
-| IndexedDB | All business data, outbox, sync info | **Main database at run time** |
+| IndexedDB | All business data, outbox, sync info (**encrypted**) | **Main database at run time** |
 | Drive JSON | `config`, monthly transactions, `imports`, `warranties` | Synced copy for many devices |
 | Drive files | Warranty receipts and backups only | Optional files |
 | Memory only | Access token, PDF password | Never saved to disk |
@@ -199,9 +202,20 @@ DriveLedger/
 │   └── YYYY-MM.json
 ├── imports.json
 ├── warranties.json
-├── warranty-receipts/
+├── warranty-receipts/        # receipt files, named by date and product
 └── backups/
 ```
+
+### 6.1 Local encryption
+
+- **Key:** made from the user's passphrase with PBKDF2 (high iteration count, random salt stored in IndexedDB). The key is kept in memory only and is cleared when the app locks.
+- **Records:** each record is saved as `{ id, month, updatedAt, iv, ciphertext }`. Only these plain fields are indexed. All other fields are inside the ciphertext (AES-GCM, a new random `iv` for each write).
+- **Queries:** the app decrypts one month at a time and filters in memory. For one person this is fast enough.
+- **Lock:** the app asks for the passphrase when it opens and locks after a time of no use. Sync runs only while unlocked.
+- **Drive copy:** stays as normal JSON in version 1. If the passphrase is lost, the user can sign in again, reload the data from Drive and set a new passphrase. Changes that were not synced would be lost.
+- **Sync flow:** download from Drive → merge → encrypt → save locally. Local records → decrypt in memory → upload as JSON.
+- **Backup:** ZIP files can be encrypted with the same passphrase (optional).
+- **Limit:** this protects data on a lost or shared device. It does not protect against bad code that runs inside the app, so keep the strict CSP and few dependencies.
 
 ## 7. Sync engine
 
@@ -272,7 +286,7 @@ flowchart LR
     H --> I
     I --> J{"Balance check passes?"}
     J -->|No| K["Show the difference. Do not save."]
-    J -->|Yes| L["Duplicate check: file hash + transaction key"]
+    J -->|Yes| L["Duplicate check: file hash, first and last record, each row"]
     L --> M["Preview table"]
     M --> N["User confirms"]
     N --> O["Save to IndexedDB and log the import"]
@@ -281,14 +295,22 @@ flowchart LR
 
 - Bank rules live in **profile files (JSON)**, not in code. This uses the **Strategy pattern**.
 - Only the **file hash** is saved, not the PDF (unless the user turns on "Keep original PDF").
+- **Import log:** every upload adds a row with the file name, the first and last transaction, the statement dates and the file hash.
+- **Duplicate rule:** if the first and last transaction match an earlier import, or the file hash matches, the file is marked **duplicate**. Nothing is saved. The attempt stays in the log.
+- **Overlap rule:** a single transaction that already exists is marked as a duplicate row and cannot be saved.
+- **First bank profile:** ANZ. Other banks come later.
 - Each import saves a `parserVersion`.
 
 ## 9. Warranty and reminders
 
+Warranty is a **separate feature** from statement import. It has its own screens, use cases (`src/domain/usecases/warranty`), repositories and Drive folder. It does not share the import pipeline.
+
 - The user enters product, purchase date and months. The app calculates the end date (handles month end and leap years).
-- Receipts are saved **only** for warranty items.
+- **Receipt upload:** the user uploads a file and marks it as a warranty receipt. Any file type is fine (PDF or image). The app stores the file and does not read it.
+- The file goes straight into Drive `warranty-receipts/`. The name is `<purchase date>_<product>_ends-<end date>.<ext>`, for example `2026-11-20_dyson-v15_ends-2028-11-20.pdf`. If the name already exists, add `-2`. If the warranty is edited, the app renames the file.
+- A **warranty table** shows product, purchase date, end date, receipt file name and status. It is saved in `warranties.json`.
 - Reminder order: (1) in-app list, (2) Google Calendar event 90, 30 and 7 days before, (3) `.ics` file as backup.
-- After the end date, the app **asks** the user. If the user agrees, the receipt moves to the Drive trash. **No automatic permanent delete.**
+- **After the end date,** the app **asks** if the receipt file should be removed. If the user says yes, the app removes the file from Google Drive. The default is the Drive trash (restore for 30 days). The user can choose **Delete forever** to free space at once. There is no automatic delete. The question appears the next time the user opens the app.
 - If a warranty is edited or deleted, its Calendar event is updated or deleted too.
 
 ## 10. Backup and restore
@@ -319,7 +341,7 @@ interface ExtractionProvider {
 |---|---|
 | Google permissions | `drive.file` only. Add `calendar.events` only if the user wants Calendar reminders. |
 | Token and PDF password | Memory only |
-| Local data | Not encrypted by default. Offer "Sign out and clear local data". Passphrase encryption can come later. |
+| Local data | **Encrypted from version 1** (see section 6.1). Offer "Sign out and clear local data". |
 | Content Security Policy | Strict. No inline scripts. |
 | Third-party scripts | As few as possible. Lock versions. Review often. |
 | Persistent storage | Call `navigator.storage.persist()`. On iOS, ask the user to install to the home screen. |
@@ -363,6 +385,7 @@ driveledger/
 │   │   ├── profiles/          # bank profile JSON files
 │   │   ├── ai/                # optional providers
 │   │   ├── backup/            # ZIP export and import
+│   │   ├── crypto/            # Web Crypto: key from passphrase, encrypt and decrypt
 │   │   └── pwa/               # service worker setup
 │   └── shared/                # Result type, errors, date and money helpers
 ├── tests/
@@ -387,14 +410,18 @@ driveledger/
 | ADR-8 | Calendar reminders plus `.ics` | Works without a server | Sensitive permission; token limits |
 | ADR-9 | Money as integers | No rounding errors | Needs formatting for display |
 | ADR-10 | **MVVM with layered (clean) architecture** | Fits React; testable; easy to reuse later | More files and interfaces to write |
+| ADR-11 | Encrypt local data with a passphrase (AES-GCM, PBKDF2) | Protects data on a lost or shared device | Unlock step; records found by `id` and `month` only; sync only when unlocked |
+| ADR-12 | Duplicate check uses an import log, first and last record, and file hash | Simple and visible to the user | Partial overlaps need the per-row check |
+| ADR-13 | One person and one currency | Simpler model: no currency field on records | Many currencies need a later change |
+| ADR-14 | Warranty is a separate feature with its own Drive folder | Different data and flow from statements | Some extra code |
+| ADR-15 | First bank profile is ANZ | Owner's bank | Needs masked samples to build |
 
 ## 16. Effect on milestones
 
-M1 builds the MVVM skeleton and local database. M2 adds sync. M3 adds backup and reports. M4 adds import. M5 adds warranty and reminders. See ADLC-02 section 8.
+M1 builds the MVVM skeleton, the encrypted local database and the unlock screen. M2 adds sync. M3 adds backup and reports. M4 adds import. M5 adds warranty and reminders. See ADLC-02 section 8.
 
 ## 17. Open questions
 
-1. Are the proposed tools (Dexie, Zustand, Recharts) OK?
-2. Is last-write-wins enough, or do you want a conflict screen?
-3. Should local data be encrypted from version 1?
-4. One person or a family? One currency or many?
+1. Which currency code, and is the ANZ account from New Zealand or Australia?
+2. Should the Drive copy also be encrypted? (Default: no, see section 6.1.)
+3. Is last-write-wins enough? (Assumed yes for one person. No conflict screen in version 1.)

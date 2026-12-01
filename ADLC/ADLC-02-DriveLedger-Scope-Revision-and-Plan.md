@@ -16,6 +16,11 @@
 | App data | Read from Drive each time | **Local-first**: IndexedDB in the browser, synced to Drive |
 | New features | None | **Warranty tracking and reminders** |
 | Code design | Not decided | **MVVM with layers** (see ADLC-03) |
+| Users | Not decided | **One person**, one currency |
+| First bank | Not decided | **ANZ** |
+| Duplicate check | Hash and per-transaction check | **Import log with first and last record, file hash, then each row** (see section 4) |
+| Local data | Not encrypted | **Encrypted from version 1** (see section 7) |
+| Warranty receipts | Part of the same upload flow | **Separate function**, own Drive folder (see section 5) |
 
 ## 2. Why PDF only is easier
 
@@ -51,7 +56,9 @@ The cost is that we cannot read an old PDF again with a better reader. To reduce
 
 - Each import saves a **file hash** (SHA-256), the statement dates, the bank profile name and the parser version. The file itself is not saved.
 - The hash stops the user from importing the **same file twice**.
-- A second check compares each transaction to stop overlap between statements.
+- Every upload is written to the **import log** (a table). Each log row has the file name, the first transaction, the last transaction, the statement dates and the file hash.
+- **Duplicate rule (blocks saving):** if the first and last transaction match an earlier import, or the file hash matches, the file is marked **duplicate**. Nothing is saved. The attempt is still shown in the log.
+- **Overlap rule:** if a new statement overlaps an older one, any single transaction that already exists is marked as a duplicate row. These rows cannot be saved.
 - An optional setting "Keep original PDF" is available. It is **off by default**.
 
 ## 5. Warranty tracking
@@ -61,10 +68,12 @@ The user enters the product name, purchase date and warranty length in months. T
 **A conflict in the first idea:** If the app never saves the receipt, there is nothing to delete when the warranty ends. Also, a warranty claim often needs proof of purchase.
 
 **Decision:**
-- Save the receipt **only for items marked as warranty**. A compressed file is usually a few hundred KB.
-- When a warranty ends, the app **asks** the user. If the user agrees, the receipt moves to the Drive **trash** (it can be restored for 30 days).
-- There is **no automatic permanent delete**. Deleting cannot be undone, and legal protection can last longer than the maker's warranty.
-- The app has no server, so this question appears **the next time the user opens the app**.
+- Warranty is a **separate function** from the daily statement import. It has its own upload button, its own screen and its own Drive folder.
+- The user uploads a receipt and marks it as a **warranty receipt**. Any file type is fine: PDF or image (screenshot). The app only **stores** the file. It does not read it.
+- The app saves the file straight into the Drive folder `warranty-receipts/`. The file name comes from the warranty, for example `2026-11-20_dyson-v15_ends-2028-11-20.pdf` (purchase date, product, end date). If the user edits the warranty, the app renames the file.
+- A **warranty table** lists each item: product, purchase date, end date, receipt file name and status.
+- When a warranty ends, the app **asks** the user if the receipt file should be removed. If the user says yes, the app removes it from Google Drive. The default is the Drive **trash** (restore for 30 days). The user can choose "Delete forever" to free the space at once.
+- There is **no automatic delete**. The app has no server, so the question appears **the next time the user opens the app**.
 
 ## 6. Reminders
 
@@ -86,16 +95,25 @@ Calendar events need the `calendar.events` permission. This is a **sensitive** G
 - Sync is **not a backup**. Keep the manual backup.
 - Details are in ADLC-03.
 
+### Local encryption (from version 1)
+
+- The user makes a **passphrase** the first time. The app turns it into a key with PBKDF2 (Web Crypto API). Records are encrypted with AES-GCM before they go into IndexedDB.
+- The key lives in **memory only**. The user unlocks the app with the passphrase when it opens. The app locks again after a time of no use.
+- Because records are encrypted, the app finds them by `id` and `month` only. It decrypts one month at a time and searches in memory. This is fast enough for one person's data.
+- The copy on **Drive stays normal JSON** in version 1. It is protected by the user's Google account. If the user forgets the passphrase, the data can be loaded again from Drive and a new passphrase can be set. Changes that were not synced would be lost.
+- Sync can run only while the app is **unlocked**, because the app needs the key to read local changes.
+- Backup ZIP files can be encrypted with the same passphrase (optional).
+
 ## 8. Milestones
 
 | ID | Name | Main work | Done when |
 |---|---|---|---|
 | M0 | Requirements and design | Collect sample statements, finish data model and screens | ADLC-03 approved |
-| M1 | App skeleton | PWA, IndexedDB, MVVM layers, manual transaction CRUD | User can add and edit transactions offline |
+| M1 | App skeleton | PWA, encrypted IndexedDB, unlock screen, MVVM layers, manual transaction CRUD | User can unlock the app, then add and edit transactions offline |
 | M2 | Sync | Google sign-in, Drive read/write, merge, outbox | Two devices stay in sync; offline changes upload later |
 | M3 | Backup and reports | ZIP backup, restore, monthly and category reports | Backup then restore gives identical data |
-| M4 | Statement import | pdf.js reader, bank profile, balance check, duplicate check, CSV | Same file twice adds nothing; balance check passes on samples |
-| M5 | Warranty and reminders | Warranty CRUD, Calendar events, `.ics`, expiry review | Edit or delete a warranty updates its Calendar event |
+| M4 | Statement import | pdf.js reader, ANZ bank profile, balance check, import log, duplicate rules, CSV | Same file twice adds nothing; balance check passes on ANZ samples |
+| M5 | Warranty (separate feature) and reminders | Warranty CRUD, receipt upload to Drive, warranty table, Calendar events, `.ics`, expiry review and file removal | Edit or delete a warranty updates its Calendar event and receipt file |
 | M6 | Extras | Second bank, optional AI, Google verification, Play Store review | Decided after M5 |
 
 Write a short ADLC report after each milestone: what was tested, decisions made, known issues.
@@ -111,10 +129,19 @@ Write a short ADLC report after each milestone: what was tested, decisions made,
 | R5 | Two devices edit at once | Merge by record; keep delete marks; conflict log |
 | R6 | No receipt for a warranty claim | Keep receipts for warranty items |
 
-## 10. Open questions
+## 10. Decisions from the owner (2026-12-01)
 
-1. Keep warranty receipts for warranty items only? (Recommended: yes)
-2. Is "ask first, then move to trash" OK instead of automatic delete?
-3. Is Calendar plus `.ics` OK for reminders?
-4. Which bank first? Can you share one or two **masked** sample PDFs?
-5. One person or a family? One currency or many?
+1. One person. One currency.
+2. First bank: **ANZ**.
+3. Duplicate rule: log every upload with its first and last transaction. A match blocks saving (see section 4).
+4. Local data is **encrypted from version 1**.
+5. Dexie, Zustand and Recharts are accepted.
+6. Warranty receipts are kept for warranty items only, as a separate function (see section 5).
+7. Sync conflicts: last write wins, no conflict screen in version 1 (assumed; one person, so conflicts are rare). The conflict log is kept.
+
+## 11. Open questions
+
+1. Which currency code, and is the ANZ account from New Zealand or Australia?
+2. Can you share one or two **masked** ANZ sample statement PDFs?
+3. Should the Drive copy also be encrypted? (Default now: no.)
+4. Is Google Calendar plus `.ics` OK for reminders?

@@ -10,42 +10,54 @@
 
 | ID | Name | State |
 |---|---|---|
-| M0 | Requirements and design | In progress |
-| M1 | App skeleton (PWA, IndexedDB, MVVM layers, manual transactions) | Not started |
+| M0 | Requirements and design | In progress (waiting for ANZ sample PDFs) |
+| M1 | App skeleton (PWA, encrypted IndexedDB, unlock screen, MVVM layers, manual transactions) | Not started |
 | M2 | Google sign-in and Drive sync | Not started |
 | M3 | Backup, restore and reports | Not started |
-| M4 | PDF and CSV import | Not started |
-| M5 | Warranty and reminders | Not started |
+| M4 | PDF and CSV import (ANZ first), import log, duplicate check | Not started |
+| M5 | Warranty feature (separate), receipt upload, reminders | Not started |
 | M6 | Extras (more banks, optional AI, verification) | Not started |
 
 ## Done
 
-- ADLC-01 to ADLC-03b written in Simple English
+- ADLC-01 to ADLC-04 written in Simple English
 - Project README, AGENTS.md and CLAUDE.md added
-- Decided: React + TypeScript + Vite, static hosting on GitHub Pages, MVVM with layers, local-first with IndexedDB, rules-based PDF reading with a balance check
+- Owner answered the open questions (see decisions below)
+
+## Decisions from the owner (2026-12-01)
+
+| # | Decision |
+|---|---|
+| 1 | **One person.** One Drive folder is one ledger. |
+| 2 | **One currency** for the whole ledger. Records have no currency field. |
+| 3 | **ANZ** is the first bank profile. |
+| 4 | **Duplicate rule:** every upload is written to an import log with the file name, the first transaction and the last transaction. If the first and last transaction match an earlier import (or the file hash matches), the file is marked **duplicate** and nothing is saved. |
+| 5 | **Local data is encrypted from version 1** (passphrase, Web Crypto, AES-GCM). |
+| 6 | Dexie, Zustand and Recharts are accepted. |
+| 7 | **Warranty is a separate feature** from statement import. The user uploads a receipt (PDF or image) and marks it as a warranty receipt. The app saves it in the Drive folder `warranty-receipts/`, named by date and product, and records it in a warranty table. When the warranty ends, the app asks if the file should be removed. If yes, it is removed from Google Drive. |
+
+Assumed (not yet confirmed): sync conflicts use last-write-wins, with no conflict screen in version 1. This is low risk with one person.
 
 ## Next steps
 
-1. Owner answers the open questions below.
-2. Get 1–2 **masked** sample statement PDFs and the bank name. Design the first bank profile.
-3. Start M1: create the Vite project, set up lint, tests and the folder layout from AGENTS.md.
+1. Owner shares one or two **masked ANZ sample statement PDFs** and says which country (New Zealand or Australia) and which currency.
+2. Design the ANZ bank profile and its tests.
+3. Start M1: create the Vite project, lint, tests and the folder layout from AGENTS.md. Build the encrypted database and unlock screen first.
 4. Add the GitHub Actions workflow from ADLC-04.
 
 ## Open questions
 
-1. One person or a family sharing one Drive folder?
-2. One currency or many?
-3. Which bank should be supported first?
-4. Is last-write-wins enough for sync conflicts, or is a conflict screen needed?
-5. Should local data be encrypted from version 1?
-6. Are Dexie, Zustand and Recharts accepted?
-7. Keep receipts for warranty items only? (Recommended: yes)
+1. Which currency code, and is the ANZ account from New Zealand or Australia?
+2. Should the Drive copy also be encrypted? (Default now: no. See ADLC-03 section 6.1.)
+3. Is Google Calendar plus an `.ics` file OK for reminders?
 
 ## Known risks to watch
 
 - Bank PDF layouts change over time.
 - Google Calendar permission is "sensitive". In Testing mode, tokens may expire after about 7 days. Check Google's latest rules.
 - Background sync is not reliable when the app is closed (no server to renew tokens, and iOS has no Background Sync).
+- Sync runs only while the app is unlocked, because the app needs the key.
+- If the passphrase is lost, local data cannot be read. The user can reload from Drive, but changes that were not synced are lost.
 - GitHub Pages cannot set HTTP headers. The Content Security Policy has to use a `<meta>` tag, which is weaker.
 
 ## Decision log (short)
@@ -57,3 +69,7 @@
 | 2026-12-01 | Use MVVM with layers. |
 | 2026-12-01 | Use React + Vite (not Next.js). Host on GitHub Pages. |
 | 2026-12-01 | AI is optional and off by default. |
+| 2026-12-01 | One person, one currency, ANZ first. |
+| 2026-12-01 | Encrypt local data from version 1. |
+| 2026-12-01 | Duplicate check uses first and last record, file hash, then each row. |
+| 2026-12-01 | Warranty is a separate feature with its own Drive folder. |
