@@ -150,5 +150,5 @@ GitHub Pages cannot set HTTP headers. Add a CSP as a `<meta http-equiv="Content-
 ## 11. Security reminders
 
 - Never commit secrets, tokens, real bank statements or real Drive data.
-- Use masked sample files in `tests/fixtures/`.
+- Use synthetic (fake) sample files in `tests/fixtures/synthetic/`. Real statements stay in `private-samples/`, which git ignores.
 - Keep OAuth in Testing mode for personal use. Public use needs Google verification.

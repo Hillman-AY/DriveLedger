@@ -13,6 +13,7 @@ ADLC means **Agent Development Lifecycle**. These documents record the plan, des
 | 5 | [ADLC-03a ER Diagram](ADLC-03a-ER-Diagram.md) | 3 Design | Data model and data dictionary |
 | 6 | [ADLC-03b User Diagrams](ADLC-03b-User-Diagrams.md) | 3 Design | Use cases, user flows, screens |
 | 7 | [ADLC-04 Deployment Runbook](ADLC-04-Deployment-Runbook.md) | 6 Deploy | How to build and publish |
+| 8 | [ADLC-05 Bank Statement Findings](ADLC-05-Bank-Statement-Findings.md) | 3 Design | How ANZ and Hang Seng statements are laid out, and how to read them |
 
 ## ADLC phases
 

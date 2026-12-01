@@ -17,6 +17,7 @@ DriveLedger is a web app (React + TypeScript + Vite, PWA) to manage personal spe
 5. `ADLC/ADLC-03a-ER-Diagram.md` — data model
 6. `ADLC/ADLC-03b-User-Diagrams.md` — user flows and screens
 7. `ADLC/ADLC-04-Deployment-Runbook.md` — how to deploy
+8. `ADLC/ADLC-05-Bank-Statement-Findings.md` — how to read ANZ and Hang Seng statements
 
 ## 3. Rules you must not break
 
@@ -77,7 +78,8 @@ npm run build
 
 ## 8. Do not
 
-- Do not commit secrets, tokens or real bank statements. Use **masked** sample files in `tests/fixtures/`.
+- Do not commit secrets, tokens or real bank statements. Real statements stay on the owner's computer in `private-samples/` (ignored by git). Tests use **synthetic** PDFs (fake data) in `tests/fixtures/synthetic/`.
+- Do not copy names, addresses, account numbers or real transactions from a statement into any file, log, commit message or test.
 - Do not add dependencies without a clear reason. Lock versions.
 - Do not use Next.js or server-side features. The project uses **React + Vite** and static hosting (GitHub Pages).
 - Do not read or write the owner's real Google Drive data while developing. Use test accounts.

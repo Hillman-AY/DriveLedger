@@ -1,0 +1,20 @@
+# Real bank statements and private data. NEVER commit these.
+private-samples/
+tests/fixtures/real/
+*.pdf
+# Only fake (synthetic) PDFs made for tests are allowed:
+!tests/fixtures/synthetic/*.pdf
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+
+# Node and build output
+node_modules/
+dist/
+coverage/
+
+# System files
+.DS_Store
+Thumbs.db

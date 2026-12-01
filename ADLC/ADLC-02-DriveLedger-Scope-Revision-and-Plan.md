@@ -17,7 +17,7 @@
 | New features | None | **Warranty tracking and reminders** |
 | Code design | Not decided | **MVVM with layers** (see ADLC-03) |
 | Users and currency | Not decided | **One person**. **One currency per account** (for example NZD and HKD) |
-| Test banks | Not decided | **ANZ (NZ, NZD)** and **a Hong Kong bank (HKD)** |
+| Test banks | Not decided | **ANZ (NZ, NZD)** and **Hang Seng Bank (Hong Kong) (HKD)** |
 | Duplicate check | Hash and per-transaction check | **Import log with first and last record, file hash, then each row** (see section 4) |
 | Local data | Not encrypted | **Encrypted from version 1** (see section 7) |
 | Warranty receipts | Part of the same upload flow | **Separate function**, own Drive folder (see section 5) |
@@ -41,7 +41,7 @@
 The app uses three steps:
 
 1. **Keywords** find the start and end of the transaction section (for example "Opening balance").
-2. **Structure rules** find rows: a row starts with a date and ends with an amount. A row with no date belongs to the line above it.
+2. **Structure rules** find rows: a row starts at a line with an amount in the money-in or money-out column. A row with no date uses the date above. A line with no amount belongs to the row above. (See ADLC-05 for what the real samples showed.)
 3. **Balance check** is the final guard:
    `opening balance + money in − money out = closing balance`.
    If the numbers do not match, the app does not save anything.
@@ -97,7 +97,7 @@ Calendar events need the `calendar.events` permission. This is a **sensitive** G
 
 ### Currency
 
-- Each **account** has one currency (for example `NZD` for ANZ and `HKD` for the Hong Kong bank).
+- Each **account** has one currency (for example `NZD` for ANZ and `HKD` for Hang Seng Bank).
 - A statement is read in the currency of the account the user picks. Transactions do not store their own currency.
 - Reports and the dashboard **group totals by currency**. The app never adds NZD and HKD together. There is no exchange-rate conversion in version 1.
 - Transfers between accounts with different currencies are not supported in version 1.
@@ -119,7 +119,7 @@ Calendar events need the `calendar.events` permission. This is a **sensitive** G
 | M1 | App skeleton | PWA, encrypted IndexedDB, unlock screen, MVVM layers, manual transaction CRUD | User can unlock the app, then add and edit transactions offline |
 | M2 | Sync | Google sign-in, Drive read/write, merge, outbox | Two devices stay in sync; offline changes upload later |
 | M3 | Backup and reports | ZIP backup, restore, monthly and category reports | Backup then restore gives identical data |
-| M4 | Statement import | pdf.js reader, ANZ and Hong Kong bank profiles, balance check, import log, duplicate rules, CSV | Same file twice adds nothing; balance check passes on samples from both banks |
+| M4 | Statement import | pdf.js reader, ANZ and Hang Seng Bank profiles, balance check, import log, duplicate rules, CSV | Same file twice adds nothing; balance check passes on samples from both banks |
 | M5 | Warranty (separate feature) and reminders | Warranty CRUD, receipt upload to Drive, warranty table, Calendar events, `.ics`, expiry review and file removal | Edit or delete a warranty updates its Calendar event and receipt file |
 | M6 | Extras | Second bank, optional AI, Google verification, Play Store review | Decided after M5 |
 
@@ -139,7 +139,7 @@ Write a short ADLC report after each milestone: what was tested, decisions made,
 ## 10. Decisions from the owner (2026-12-01)
 
 1. One person. Each account has its own currency (NZD and HKD for the first tests). Reports never add different currencies together.
-2. Test banks: **ANZ** (New Zealand, NZD) and a **Hong Kong bank** (HKD).
+2. Test banks: **ANZ** (New Zealand, NZD) and a **Hang Seng Bank** (HKD).
 3. Duplicate rule: log every upload with its first and last transaction. A match blocks saving (see section 4).
 4. Local data is **encrypted from version 1**.
 5. Dexie, Zustand and Recharts are accepted.
@@ -148,7 +148,7 @@ Write a short ADLC report after each milestone: what was tested, decisions made,
 
 ## 11. Open questions
 
-1. What is the name of the Hong Kong bank?
-2. Can you share one or two **masked** sample statement PDFs from each bank (ANZ and the Hong Kong bank)?
+1. May we make **synthetic** test PDFs (fake data, same layout as each bank)? Real statements stay on your computer only. (Recommended: yes.)
+2. Can you share a longer Hang Seng sample? (More than one day, or more than one page. See ADLC-05.)
 3. Should the Drive copy also be encrypted? (Default now: no.)
 4. Is Google Calendar plus `.ics` OK for reminders?

@@ -78,7 +78,7 @@ DriveLedger is a **web app** to manage personal or household spending.
 | 2. Requirements | User stories, rules, acceptance tests | ADLC-02 (scope) |
 | 3. Design | Architecture, data model, user flows | ADLC-03, 03a, 03b |
 | 4. Build | Build in small milestones | Code and pull requests |
-| 5. Evaluate | Test with real (masked) statements | Test report |
+| 5. Evaluate | Test with synthetic statements (and real ones on the owner's computer only) | Test report |
 | 6. Deploy | Publish to static hosting | Release |
 | 7. Monitor and Improve | Fix errors and update bank profiles | Updates |
 
@@ -96,10 +96,10 @@ DriveLedger is a **web app** to manage personal or household spending.
 ## 8. Decisions from the owner (2026-12-01)
 
 1. **One person** uses the app. One Drive folder is one ledger.
-2. **One currency per account.** Each account has its own currency. The first test accounts are NZD (ANZ, New Zealand) and HKD (a Hong Kong bank).
-3. **Two test banks:** ANZ (New Zealand, NZD) and a Hong Kong bank (HKD).
+2. **One currency per account.** Each account has its own currency. The first test accounts are NZD (ANZ, New Zealand) and HKD (Hang Seng Bank (Hong Kong)).
+3. **Two test banks:** ANZ (New Zealand, NZD) and Hang Seng Bank (Hong Kong) (HKD).
 4. Local data is **encrypted from version 1**.
 
 ## 9. Open questions
 
-1. What is the name of the Hong Kong bank?
+1. May we make **synthetic** test PDFs (fake data, same layout as each bank)? Real statements stay on your computer only. (Recommended: yes.)

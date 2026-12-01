@@ -289,7 +289,7 @@ flowchart LR
     E -->|No| X["Show message: scanned PDF not supported<br/>(optional AI fallback)"]
     E -->|Yes| F["Group text into lines by y position"]
     F --> G["Bank profile: keywords for start, end, skip"]
-    G --> H["Row rules: date first, amount last,<br/>join extra description lines"]
+    G --> H["Row rules: an amount in the money-in or money-out column starts a row,<br/>a missing date uses the date above, extra lines join the row above"]
     C --> I["Standard transactions"]
     H --> I
     I --> J{"Balance check passes?"}
@@ -306,7 +306,8 @@ flowchart LR
 - **Import log:** every upload adds a row with the file name, the first and last transaction, the statement dates and the file hash.
 - **Duplicate rule:** if the first and last transaction match an earlier import, or the file hash matches, the file is marked **duplicate**. Nothing is saved. The attempt stays in the log.
 - **Overlap rule:** a single transaction that already exists is marked as a duplicate row and cannot be saved.
-- **First bank profiles:** ANZ (New Zealand, NZD) and a Hong Kong bank (HKD). Other banks come later. Each profile has a default currency that must match the account.
+- **Findings from real samples:** see [ADLC-05](ADLC-05-Bank-Statement-Findings.md).
+- **First bank profiles:** ANZ (New Zealand, NZD) and Hang Seng Bank (Hong Kong) (HKD). Other banks come later. Each profile has a default currency that must match the account.
 - Each import saves a `parserVersion`.
 
 ## 9. Warranty and reminders
@@ -400,7 +401,7 @@ driveledger/
 │   ├── unit/
 │   ├── integration/
 │   ├── e2e/
-│   └── fixtures/              # masked sample PDFs and CSVs
+│   └── fixtures/              # synthetic (fake) PDFs and CSVs only; real files never go in the repo
 └── public/
 ```
 
@@ -422,7 +423,7 @@ driveledger/
 | ADR-12 | Duplicate check uses an import log, first and last record, and file hash | Simple and visible to the user | Partial overlaps need the per-row check |
 | ADR-13 | One person; **one currency per account**, no conversion | Statements are in the account's currency; no exchange-rate data is needed | Totals are grouped by currency; transfers between currencies are not supported yet |
 | ADR-14 | Warranty is a separate feature with its own Drive folder | Different data and flow from statements | Some extra code |
-| ADR-15 | First two bank profiles: ANZ (New Zealand) and a Hong Kong bank | Owner's test accounts | Needs masked samples from both banks |
+| ADR-15 | First two bank profiles: ANZ (New Zealand) and Hang Seng Bank (Hong Kong) | Owner's test accounts | Real samples received; synthetic test PDFs needed |
 
 ## 16. Effect on milestones
 
@@ -430,6 +431,6 @@ M1 builds the MVVM skeleton, the encrypted local database and the unlock screen.
 
 ## 17. Open questions
 
-1. What is the name of the Hong Kong bank?
+1. May we make **synthetic** test PDFs (fake data, same layout as each bank)? Real statements stay on your computer only. (Recommended: yes.)
 2. Should the Drive copy also be encrypted? (Default: no, see section 6.1.)
 3. Is last-write-wins enough? (Assumed yes for one person. No conflict screen in version 1.)

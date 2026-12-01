@@ -242,7 +242,7 @@ sequenceDiagram
 
 ## 6. Decisions and open questions
 
-**Decided:** one person and one Drive folder; one currency per account (NZD and HKD for the tests); ANZ and a Hong Kong bank first; encrypted local data; no budget feature for now.
+**Decided:** one person and one Drive folder; one currency per account (NZD and HKD for the tests); ANZ and Hang Seng Bank (Hong Kong) first; encrypted local data; no budget feature for now.
 
 **Open:**
 1. Which reports are needed? (Monthly, yearly, by category, by account.)

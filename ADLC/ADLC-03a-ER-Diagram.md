@@ -56,14 +56,17 @@ erDiagram
         string accountId FK
         string categoryId FK "can be empty"
         string importId FK "can be empty"
-        date date
+        date date "posting date"
+        date originalDate "date on the card, if the bank shows it"
         string month "YYYY-MM, chooses the Drive file"
         int amountMinor "signed integer, expense is negative"
         string description
         string merchant
         string notes
         string source "manual, pdf, csv"
-        string dedupeKey "hash used to find duplicates"
+        string typeCode "bank code such as VT or EP, if shown"
+        int balanceAfterMinor "balance after this row, if the statement shows it"
+        string dedupeKey "hash of date, amount, text, balance after (if shown) and the count of same rows that day"
         datetime createdAt
         datetime updatedAt
         datetime deletedAt "tombstone"

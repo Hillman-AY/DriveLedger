@@ -10,11 +10,11 @@
 
 | ID | Name | State |
 |---|---|---|
-| M0 | Requirements and design | In progress (waiting for sample PDFs from both banks) |
+| M0 | Requirements and design | In progress (samples received; see ADLC-05) |
 | M1 | App skeleton (PWA, encrypted IndexedDB, unlock screen, MVVM layers, manual transactions) | Not started |
 | M2 | Google sign-in and Drive sync | Not started |
 | M3 | Backup, restore and reports | Not started |
-| M4 | PDF and CSV import (ANZ and a Hong Kong bank), import log, duplicate check | Not started |
+| M4 | PDF and CSV import (ANZ and Hang Seng Bank (Hong Kong)), import log, duplicate check | Not started |
 | M5 | Warranty feature (separate), receipt upload, reminders | Not started |
 | M6 | Extras (more banks, optional AI, verification) | Not started |
 
@@ -23,14 +23,16 @@
 - ADLC-01 to ADLC-04 written in Simple English
 - Project README, AGENTS.md and CLAUDE.md added
 - Owner answered the open questions (see decisions below)
+- Owner shared one ANZ sample and one Hang Seng sample. They show **real spending**, so they are **not** in the repository. Layout findings are in ADLC-05 (no personal data).
+- `.gitignore` blocks PDFs and private folders
 
 ## Decisions from the owner (2026-12-01)
 
 | # | Decision |
 |---|---|
 | 1 | **One person.** One Drive folder is one ledger. |
-| 2 | **One currency per account.** Test accounts: NZD (ANZ, New Zealand) and HKD (a Hong Kong bank). Transactions use the currency of their account. Totals are grouped by currency and never added together. |
-| 3 | **Two test banks:** ANZ (New Zealand) and a Hong Kong bank. Each gets its own bank profile. |
+| 2 | **One currency per account.** Test accounts: NZD (ANZ, New Zealand) and HKD (Hang Seng Bank (Hong Kong)). Transactions use the currency of their account. Totals are grouped by currency and never added together. |
+| 3 | **Two test banks:** ANZ (New Zealand) and Hang Seng Bank (Hong Kong). Each gets its own bank profile. |
 | 4 | **Duplicate rule:** every upload is written to an import log with the file name, the first transaction and the last transaction. If the first and last transaction match an earlier import (or the file hash matches), the file is marked **duplicate** and nothing is saved. |
 | 5 | **Local data is encrypted from version 1** (passphrase, Web Crypto, AES-GCM). |
 | 6 | Dexie, Zustand and Recharts are accepted. |
@@ -40,14 +42,14 @@ Assumed (not yet confirmed): sync conflicts use last-write-wins, with no conflic
 
 ## Next steps
 
-1. Owner shares one or two **masked sample statement PDFs** from each bank (ANZ New Zealand and the Hong Kong bank) and tells the name of the Hong Kong bank.
-2. Design the two bank profiles and their tests.
+1. Owner answers the open questions in ADLC-05 section 7 (a longer Hang Seng sample, CSV export, synthetic test PDFs).
+2. Finish the two bank profiles (drafts are in ADLC-05) and make synthetic test PDFs.
 3. Start M1: create the Vite project, lint, tests and the folder layout from AGENTS.md. Build the encrypted database and unlock screen first.
 4. Add the GitHub Actions workflow from ADLC-04.
 
 ## Open questions
 
-1. What is the name of the Hong Kong bank?
+1. May we make **synthetic** test PDFs (fake data, same layout as each bank)? Real statements stay on your computer only. (Recommended: yes.)
 2. Should the Drive copy also be encrypted? (Default now: no. See ADLC-03 section 6.1.)
 3. Is Google Calendar plus an `.ics` file OK for reminders?
 
@@ -70,7 +72,7 @@ Assumed (not yet confirmed): sync conflicts use last-write-wins, with no conflic
 | 2026-12-01 | Use MVVM with layers. |
 | 2026-12-01 | Use React + Vite (not Next.js). Host on GitHub Pages. |
 | 2026-12-01 | AI is optional and off by default. |
-| 2026-12-01 | One person; one currency per account; ANZ and a Hong Kong bank as test banks. |
+| 2026-12-01 | One person; one currency per account; ANZ and Hang Seng Bank (Hong Kong) as test banks. |
 | 2026-12-01 | Encrypt local data from version 1. |
 | 2026-12-01 | Duplicate check uses first and last record, file hash, then each row. |
 | 2026-12-01 | Warranty is a separate feature with its own Drive folder. |
