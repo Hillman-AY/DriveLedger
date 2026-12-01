@@ -1,0 +1,343 @@
+{
+  "note": "All data is fake. Amounts are integer minor units (cents). Negative = money out.",
+  "profile": "anz-nz-statement",
+  "currency": "NZD",
+  "periodStart": "2026-12-15",
+  "periodEnd": "2027-01-14",
+  "openingBalanceMinor": 180000,
+  "closingBalanceMinor": 419206,
+  "totalWithdrawalsMinor": 240882,
+  "totalDepositsMinor": 480088,
+  "pageCount": 3,
+  "expect": {
+    "balanceCheck": "pass"
+  },
+  "transactions": [
+    {
+      "date": "2026-12-15",
+      "originalDate": null,
+      "typeCode": "DC",
+      "descriptionLines": [
+        "DC EXAMPLE EMPLOYER PAYROLL ref296972"
+      ],
+      "amountMinor": 99794,
+      "balanceAfterMinor": 279794
+    },
+    {
+      "date": "2026-12-16",
+      "originalDate": "2026-12-14",
+      "typeCode": "VT",
+      "descriptionLines": [
+        "VT DEMO PHARMACY",
+        "400000******0000 Orig date 14/12/2026"
+      ],
+      "amountMinor": -3508,
+      "balanceAfterMinor": 276286
+    },
+    {
+      "date": "2026-12-17",
+      "originalDate": "2026-12-14",
+      "typeCode": "VT",
+      "descriptionLines": [
+        "VT PRETEND BAKERY",
+        "400000******0000 Orig date 14/12/2026"
+      ],
+      "amountMinor": -8376,
+      "balanceAfterMinor": 267910
+    },
+    {
+      "date": "2026-12-18",
+      "originalDate": "2026-12-17",
+      "typeCode": "VT",
+      "descriptionLines": [
+        "VT TEST PARKING",
+        "400000******0000 Orig date 17/12/2026"
+      ],
+      "amountMinor": -4352,
+      "balanceAfterMinor": 263558
+    },
+    {
+      "date": "2026-12-19",
+      "originalDate": null,
+      "typeCode": "BP",
+      "descriptionLines": [
+        "BP Example Rent 1 Test Street S Person 0000"
+      ],
+      "amountMinor": -44000,
+      "balanceAfterMinor": 219558
+    },
+    {
+      "date": "2026-12-20",
+      "originalDate": "2026-12-18",
+      "typeCode": "VT",
+      "descriptionLines": [
+        "VT MOCK FUEL STOP",
+        "400000******0000 Orig date 18/12/2026"
+      ],
+      "amountMinor": -1465,
+      "balanceAfterMinor": 218093
+    },
+    {
+      "date": "2026-12-21",
+      "originalDate": null,
+      "typeCode": "BP",
+      "descriptionLines": [
+        "BP Example Rent 1 Test Street S Person 0000"
+      ],
+      "amountMinor": -44000,
+      "balanceAfterMinor": 174093
+    },
+    {
+      "date": "2026-12-22",
+      "originalDate": null,
+      "typeCode": "DC",
+      "descriptionLines": [
+        "DC 00-0000-0000000-01 CREDIT TRANSFER 243473"
+      ],
+      "amountMinor": 35750,
+      "balanceAfterMinor": 209843
+    },
+    {
+      "date": "2026-12-23",
+      "originalDate": null,
+      "typeCode": "DC",
+      "descriptionLines": [
+        "DC EXAMPLE EMPLOYER PAYROLL ref202348"
+      ],
+      "amountMinor": 92140,
+      "balanceAfterMinor": 301983
+    },
+    {
+      "date": "2026-12-24",
+      "originalDate": null,
+      "typeCode": "DC",
+      "descriptionLines": [
+        "DC 00-0000-0000000-01 CREDIT TRANSFER 828545"
+      ],
+      "amountMinor": 39770,
+      "balanceAfterMinor": 341753
+    },
+    {
+      "date": "2026-12-25",
+      "originalDate": "2026-12-24",
+      "typeCode": "VT",
+      "descriptionLines": [
+        "VT FAKE MART N",
+        "400000******0000 Orig date 24/12/2026"
+      ],
+      "amountMinor": -8211,
+      "balanceAfterMinor": 333542
+    },
+    {
+      "date": "2026-12-26",
+      "originalDate": null,
+      "typeCode": "DC",
+      "descriptionLines": [
+        "DC 00-0000-0000000-01 CREDIT TRANSFER 901048"
+      ],
+      "amountMinor": 13273,
+      "balanceAfterMinor": 346815
+    },
+    {
+      "date": "2026-12-27",
+      "originalDate": "2026-12-24",
+      "typeCode": "VT",
+      "descriptionLines": [
+        "VT NOT A SHOP LTD",
+        "400000******0000 Orig date 24/12/2026"
+      ],
+      "amountMinor": -4729,
+      "balanceAfterMinor": 342086
+    },
+    {
+      "date": "2026-12-27",
+      "originalDate": "2026-12-24",
+      "typeCode": "VT",
+      "descriptionLines": [
+        "VT NOT A SHOP LTD",
+        "400000******0000 Orig date 24/12/2026"
+      ],
+      "amountMinor": -4729,
+      "balanceAfterMinor": 337357
+    },
+    {
+      "date": "2026-12-28",
+      "originalDate": null,
+      "typeCode": "DC",
+      "descriptionLines": [
+        "DC 00-0000-0000000-01 CREDIT TRANSFER 983619"
+      ],
+      "amountMinor": 47697,
+      "balanceAfterMinor": 385054
+    },
+    {
+      "date": "2026-12-29",
+      "originalDate": "2026-12-27",
+      "typeCode": "VT",
+      "descriptionLines": [
+        "VT SAMPLE ONLINE",
+        "400000******0000 Orig date 27/12/2026"
+      ],
+      "amountMinor": -5455,
+      "balanceAfterMinor": 379599
+    },
+    {
+      "date": "2026-12-30",
+      "originalDate": "2026-12-27",
+      "typeCode": "VT",
+      "descriptionLines": [
+        "VT PRETEND BAKERY",
+        "400000******0000 Orig date 27/12/2026"
+      ],
+      "amountMinor": -9825,
+      "balanceAfterMinor": 369774
+    },
+    {
+      "date": "2026-12-31",
+      "originalDate": null,
+      "typeCode": "EP",
+      "descriptionLines": [
+        "EP SAMPLE ONLINE 400000****** 0000 C"
+      ],
+      "amountMinor": -6923,
+      "balanceAfterMinor": 362851
+    },
+    {
+      "date": "2027-01-01",
+      "originalDate": "2026-12-30",
+      "typeCode": "VT",
+      "descriptionLines": [
+        "VT PRETEND BAKERY",
+        "400000******0000 Orig date 30/12/2026"
+      ],
+      "amountMinor": -10883,
+      "balanceAfterMinor": 351968
+    },
+    {
+      "date": "2027-01-02",
+      "originalDate": null,
+      "typeCode": "DC",
+      "descriptionLines": [
+        "DC EXAMPLE EMPLOYER PAYROLL ref352548"
+      ],
+      "amountMinor": 109223,
+      "balanceAfterMinor": 461191
+    },
+    {
+      "date": "2027-01-03",
+      "originalDate": null,
+      "typeCode": "BP",
+      "descriptionLines": [
+        "BP Example Rent 1 Test Street S Person 0000"
+      ],
+      "amountMinor": -44000,
+      "balanceAfterMinor": 417191
+    },
+    {
+      "date": "2027-01-04",
+      "originalDate": null,
+      "typeCode": "EP",
+      "descriptionLines": [
+        "EP FAKE MART N 400000****** 0000 C"
+      ],
+      "amountMinor": -2871,
+      "balanceAfterMinor": 414320
+    },
+    {
+      "date": "2027-01-05",
+      "originalDate": "2027-01-03",
+      "typeCode": "VT",
+      "descriptionLines": [
+        "VT PRETEND BAKERY",
+        "400000******0000 Orig date 03/01/2027"
+      ],
+      "amountMinor": -11104,
+      "balanceAfterMinor": 403216
+    },
+    {
+      "date": "2027-01-06",
+      "originalDate": null,
+      "typeCode": "EP",
+      "descriptionLines": [
+        "EP DEMO PHARMACY 400000****** 0000 C"
+      ],
+      "amountMinor": -4497,
+      "balanceAfterMinor": 398719
+    },
+    {
+      "date": "2027-01-07",
+      "originalDate": "2027-01-05",
+      "typeCode": "VT",
+      "descriptionLines": [
+        "VT PRETEND BAKERY",
+        "400000******0000 Orig date 05/01/2027"
+      ],
+      "amountMinor": -4566,
+      "balanceAfterMinor": 394153
+    },
+    {
+      "date": "2027-01-08",
+      "originalDate": "2027-01-06",
+      "typeCode": "VT",
+      "descriptionLines": [
+        "VT SAMPLE BURGERS",
+        "400000******0000 Orig date 06/01/2027"
+      ],
+      "amountMinor": -6935,
+      "balanceAfterMinor": 387218
+    },
+    {
+      "date": "2027-01-09",
+      "originalDate": "2027-01-07",
+      "typeCode": "VT",
+      "descriptionLines": [
+        "VT DEMO PHARMACY",
+        "400000******0000 Orig date 07/01/2027"
+      ],
+      "amountMinor": -683,
+      "balanceAfterMinor": 386535
+    },
+    {
+      "date": "2027-01-10",
+      "originalDate": "2027-01-07",
+      "typeCode": "VT",
+      "descriptionLines": [
+        "VT EXAMPLE HARDWARE",
+        "400000******0000 Orig date 07/01/2027"
+      ],
+      "amountMinor": -920,
+      "balanceAfterMinor": 385615
+    },
+    {
+      "date": "2027-01-11",
+      "originalDate": "2027-01-10",
+      "typeCode": "VT",
+      "descriptionLines": [
+        "VT TEST CAFE CH",
+        "400000******0000 Orig date 10/01/2027"
+      ],
+      "amountMinor": -3635,
+      "balanceAfterMinor": 381980
+    },
+    {
+      "date": "2027-01-12",
+      "originalDate": null,
+      "typeCode": "EP",
+      "descriptionLines": [
+        "EP EXAMPLE HARDWARE 400000****** 0000 C"
+      ],
+      "amountMinor": -5215,
+      "balanceAfterMinor": 376765
+    },
+    {
+      "date": "2027-01-13",
+      "originalDate": null,
+      "typeCode": "DC",
+      "descriptionLines": [
+        "DC 00-0000-0000000-01 CREDIT TRANSFER 610954"
+      ],
+      "amountMinor": 42441,
+      "balanceAfterMinor": 419206
+    }
+  ]
+}

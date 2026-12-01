@@ -1,0 +1,6 @@
+{
+  "note": "A PDF with only lines. It has no text. The reader must show: scanned or no-text PDF not supported.",
+  "expect": {
+    "result": "no_text_layer"
+  }
+}

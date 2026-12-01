@@ -55,7 +55,8 @@ src/
   data/           local/, remote/, repositories/, sync/, mappers/
   infrastructure/ pdf/, profiles/, ai/, backup/, crypto/, pwa/
   shared/         Result, errors, date and money helpers
-tests/            unit/, integration/, e2e/, fixtures/
+tests/            unit/, integration/, e2e/, fixtures/synthetic/
+tools/            scripts, for example tools/synthetic-statements (makes the fake test PDFs)
 ```
 
 ## 6. Commands (planned — they exist after milestone M1)

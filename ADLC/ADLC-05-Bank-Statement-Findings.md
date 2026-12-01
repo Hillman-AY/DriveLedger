@@ -30,7 +30,7 @@ The owner gave two sample statements. They show **real spending**.
 | Extra lines under a row | Masked card number and "Orig date dd/mm/yyyy" | A reference code |
 | Row type code | Two letters at the start of the details (for example VT, EP, BP, DC, DD) | None |
 | Amount text | Thousands commas. The page totals have a `$` sign. | Thousands commas |
-| Other | Repeated header "… - continued" on each page. A stray text line at the very top. | Row without a date reuses the date above it. The amount may sit on the second line of a row. |
+| Other | Repeated header "… - continued" on each page. A stray text line at the very top. | A row without a date reuses the date above it. Each row has a details line, then a reference line. |
 
 The ANZ sample ends with "available credit". The balance still follows the same maths: `opening + deposits − withdrawals = closing`. This was true in both samples.
 
@@ -137,15 +137,39 @@ The Hang Seng sample may also contain Chinese text on other statements. Add keyw
 | Period that crosses New Year | Dates get the right year |
 | Same-day identical rows | Both rows are kept. They get different duplicate keys. |
 | Row with no date (Hang Seng) | Uses the date above |
-| Amount on the second line of a row | The row is still read as one transaction |
+| Reference line under a row (Hang Seng) | The reference joins the row above. It is not a new row. |
 | Owner-protected PDF | Opens without a password |
 | Same file uploaded twice | Marked duplicate. Nothing saved. Logged. |
 | One digit changed in an amount | Balance check fails. Nothing saved. |
 | Scanned PDF (no text) | Clear message: not supported |
 
-## 7. Open questions
+## 7. Synthetic test files (done)
 
-1. Can you share a **longer Hang Seng sample** (more than one day, or more than one page)? We need to confirm when the balance is printed.
-2. Do you also have statements for **other account types** (for example a credit card from either bank)?
-3. Can ANZ or Hang Seng export **CSV** from online banking? CSV is simpler than PDF. Please check.
-4. May we make **synthetic** test PDFs that copy each layout with fake data? (Recommended: yes.)
+The owner agreed to **synthetic** PDFs. The generator is in `tools/synthetic-statements/`. The files are in `tests/fixtures/synthetic/` (see the README there).
+
+| File | Tests |
+|---|---|
+| `anz-nz-basic` | 6 pages, page totals, brought-forward lines, type codes, same-day identical rows |
+| `anz-nz-year-cross` | Year changes from 2026 to 2027 inside one statement |
+| `anz-nz-bad-balance` | One wrong printed amount. The balance check must fail. |
+| `hangseng-hk-basic` | 3 pages, rows without a date, balance only on the last row of a day |
+| `hangseng-hk-year-cross` | Opening balance in December, statement date in January |
+| `hangseng-hk-owner-protected` | Owner-protected PDF, opens without a password |
+| `no-text-layer` | PDF with no text |
+
+Each file has an `.expected.json` with the right answer. A quick check with an independent script (using the rules in section 5) read all rows correctly. The bad-balance file failed the balance check, as it should.
+
+**Assumptions** (from a one-page Hang Seng sample): the 3-page layout and "balance only on the last row of a day". The parser must also work when the balance is printed on every row.
+
+## 8. Owner answers (2026-12-01) and open questions
+
+| Question | Answer |
+|---|---|
+| Make synthetic test PDFs? | Yes |
+| A longer Hang Seng sample? | Not now. Use made-up data instead. |
+| Other account types (for example a credit card)? | No other types now. |
+| CSV export? | The answer was "No, only CSV". It is not clear. We assume the banks give **PDF**, and keep CSV as a later extra. |
+
+**Open:**
+1. Please confirm: do the banks give you PDF only, or CSV too?
+2. When a real long Hang Seng statement is available, check the assumptions in section 7.

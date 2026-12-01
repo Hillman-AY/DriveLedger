@@ -1,0 +1,478 @@
+{
+  "note": "All data is fake. Amounts are integer minor units (cents). Negative = money out. The multi-page layout is an ASSUMPTION until a real long statement is seen.",
+  "profile": "hangseng-hk-statement",
+  "currency": "HKD",
+  "statementDate": "2026-10-22",
+  "openingBalanceDate": "2026-09-22",
+  "openingBalanceMinor": 1200000,
+  "closingBalanceMinor": 19207344,
+  "totalDepositsMinor": 20772819,
+  "totalWithdrawalsMinor": 2765475,
+  "pageCount": 3,
+  "ownerProtected": true,
+  "expect": {
+    "balanceCheck": "pass"
+  },
+  "transactions": [
+    {
+      "date": "2026-09-23",
+      "descriptionLines": [
+        "INTEREST SAMPLE",
+        "NA1393158081(23SEP26)"
+      ],
+      "amountMinor": 135401,
+      "balanceAfterMinor": 1335401,
+      "balancePrintedOnRow": true
+    },
+    {
+      "date": "2026-09-24",
+      "descriptionLines": [
+        "ATM WITHDRAWAL TEST BRANCH",
+        "NA1352073430(24SEP26)"
+      ],
+      "amountMinor": -216417,
+      "balanceAfterMinor": 1118984,
+      "balancePrintedOnRow": false
+    },
+    {
+      "date": "2026-09-24",
+      "descriptionLines": [
+        "INTEREST SAMPLE",
+        "NA1359109353(24SEP26)"
+      ],
+      "amountMinor": 878719,
+      "balanceAfterMinor": 1997703,
+      "balancePrintedOnRow": false
+    },
+    {
+      "date": "2026-09-24",
+      "descriptionLines": [
+        "FROM SAMPLE PERSON",
+        "NA1391440954(24SEP26)"
+      ],
+      "amountMinor": 963489,
+      "balanceAfterMinor": 2961192,
+      "balancePrintedOnRow": true
+    },
+    {
+      "date": "2026-09-27",
+      "descriptionLines": [
+        "FROM SAMPLE PERSON",
+        "NA1387009603(27SEP26)"
+      ],
+      "amountMinor": 1189097,
+      "balanceAfterMinor": 4150289,
+      "balancePrintedOnRow": true
+    },
+    {
+      "date": "2026-09-28",
+      "descriptionLines": [
+        "INTEREST SAMPLE",
+        "NA1334976806(28SEP26)"
+      ],
+      "amountMinor": 1326802,
+      "balanceAfterMinor": 5477091,
+      "balancePrintedOnRow": false
+    },
+    {
+      "date": "2026-09-28",
+      "descriptionLines": [
+        "SALARY EXAMPLE CO LTD",
+        "NA1305949018(28SEP26)"
+      ],
+      "amountMinor": 137647,
+      "balanceAfterMinor": 5614738,
+      "balancePrintedOnRow": true
+    },
+    {
+      "date": "2026-09-29",
+      "descriptionLines": [
+        "ATM WITHDRAWAL TEST BRANCH",
+        "NA1333077607(29SEP26)"
+      ],
+      "amountMinor": -2569,
+      "balanceAfterMinor": 5612169,
+      "balancePrintedOnRow": true
+    },
+    {
+      "date": "2026-09-30",
+      "descriptionLines": [
+        "SALARY EXAMPLE CO LTD",
+        "NA1376233357(30SEP26)"
+      ],
+      "amountMinor": 601756,
+      "balanceAfterMinor": 6213925,
+      "balancePrintedOnRow": false
+    },
+    {
+      "date": "2026-09-30",
+      "descriptionLines": [
+        "FPS PAYMENT TO SAMPLE",
+        "NA1374752714(30SEP26)"
+      ],
+      "amountMinor": -263189,
+      "balanceAfterMinor": 5950736,
+      "balancePrintedOnRow": true
+    },
+    {
+      "date": "2026-10-01",
+      "descriptionLines": [
+        "CR TO 000-000000-000",
+        "NA1397680629(01OCT26)"
+      ],
+      "amountMinor": -70486,
+      "balanceAfterMinor": 5880250,
+      "balancePrintedOnRow": true
+    },
+    {
+      "date": "2026-10-02",
+      "descriptionLines": [
+        "FPS PAYMENT TO SAMPLE",
+        "NA1398626486(02OCT26)"
+      ],
+      "amountMinor": -153083,
+      "balanceAfterMinor": 5727167,
+      "balancePrintedOnRow": true
+    },
+    {
+      "date": "2026-10-03",
+      "descriptionLines": [
+        "FROM SAMPLE PERSON",
+        "NA1301522110(03OCT26)"
+      ],
+      "amountMinor": 119816,
+      "balanceAfterMinor": 5846983,
+      "balancePrintedOnRow": false
+    },
+    {
+      "date": "2026-10-03",
+      "descriptionLines": [
+        "ATM WITHDRAWAL TEST BRANCH",
+        "NA1327843835(03OCT26)"
+      ],
+      "amountMinor": -226393,
+      "balanceAfterMinor": 5620590,
+      "balancePrintedOnRow": false
+    },
+    {
+      "date": "2026-10-03",
+      "descriptionLines": [
+        "EPS PAYMENT TEST SHOP",
+        "NA1360637274(03OCT26)"
+      ],
+      "amountMinor": -77511,
+      "balanceAfterMinor": 5543079,
+      "balancePrintedOnRow": true
+    },
+    {
+      "date": "2026-10-04",
+      "descriptionLines": [
+        "EPS PAYMENT TEST SHOP",
+        "NA1336021135(04OCT26)"
+      ],
+      "amountMinor": -100642,
+      "balanceAfterMinor": 5442437,
+      "balancePrintedOnRow": true
+    },
+    {
+      "date": "2026-10-05",
+      "descriptionLines": [
+        "SALARY EXAMPLE CO LTD",
+        "NA1348617286(05OCT26)"
+      ],
+      "amountMinor": 792389,
+      "balanceAfterMinor": 6234826,
+      "balancePrintedOnRow": true
+    },
+    {
+      "date": "2026-10-06",
+      "descriptionLines": [
+        "FROM SAMPLE PERSON",
+        "NA1312068430(06OCT26)"
+      ],
+      "amountMinor": 1297546,
+      "balanceAfterMinor": 7532372,
+      "balancePrintedOnRow": false
+    },
+    {
+      "date": "2026-10-06",
+      "descriptionLines": [
+        "INTEREST SAMPLE",
+        "NA1310339198(06OCT26)"
+      ],
+      "amountMinor": 1371105,
+      "balanceAfterMinor": 8903477,
+      "balancePrintedOnRow": false
+    },
+    {
+      "date": "2026-10-06",
+      "descriptionLines": [
+        "ATM WITHDRAWAL TEST BRANCH",
+        "NA1377319633(06OCT26)"
+      ],
+      "amountMinor": -160433,
+      "balanceAfterMinor": 8743044,
+      "balancePrintedOnRow": false
+    },
+    {
+      "date": "2026-10-06",
+      "descriptionLines": [
+        "EPS PAYMENT TEST SHOP",
+        "NA1343490535(06OCT26)"
+      ],
+      "amountMinor": -238708,
+      "balanceAfterMinor": 8504336,
+      "balancePrintedOnRow": true
+    },
+    {
+      "date": "2026-10-07",
+      "descriptionLines": [
+        "EPS PAYMENT TEST SHOP",
+        "NA1376835404(07OCT26)"
+      ],
+      "amountMinor": -233131,
+      "balanceAfterMinor": 8271205,
+      "balancePrintedOnRow": false
+    },
+    {
+      "date": "2026-10-07",
+      "descriptionLines": [
+        "INTEREST SAMPLE",
+        "NA1369346383(07OCT26)"
+      ],
+      "amountMinor": 321594,
+      "balanceAfterMinor": 8592799,
+      "balancePrintedOnRow": false
+    },
+    {
+      "date": "2026-10-07",
+      "descriptionLines": [
+        "CR TO 000-000000-000",
+        "NA1340786327(07OCT26)"
+      ],
+      "amountMinor": -160482,
+      "balanceAfterMinor": 8432317,
+      "balancePrintedOnRow": false
+    },
+    {
+      "date": "2026-10-07",
+      "descriptionLines": [
+        "INTEREST SAMPLE",
+        "NA1315226146(07OCT26)"
+      ],
+      "amountMinor": 255609,
+      "balanceAfterMinor": 8687926,
+      "balancePrintedOnRow": true
+    },
+    {
+      "date": "2026-10-08",
+      "descriptionLines": [
+        "INTEREST SAMPLE",
+        "NA1388082373(08OCT26)"
+      ],
+      "amountMinor": 1128062,
+      "balanceAfterMinor": 9815988,
+      "balancePrintedOnRow": false
+    },
+    {
+      "date": "2026-10-08",
+      "descriptionLines": [
+        "INTEREST SAMPLE",
+        "NA1300873300(08OCT26)"
+      ],
+      "amountMinor": 379932,
+      "balanceAfterMinor": 10195920,
+      "balancePrintedOnRow": true
+    },
+    {
+      "date": "2026-10-09",
+      "descriptionLines": [
+        "SALARY EXAMPLE CO LTD",
+        "NA1387896441(09OCT26)"
+      ],
+      "amountMinor": 551878,
+      "balanceAfterMinor": 10747798,
+      "balancePrintedOnRow": true
+    },
+    {
+      "date": "2026-10-10",
+      "descriptionLines": [
+        "FPS PAYMENT TO SAMPLE",
+        "NA1308020245(10OCT26)"
+      ],
+      "amountMinor": -189160,
+      "balanceAfterMinor": 10558638,
+      "balancePrintedOnRow": false
+    },
+    {
+      "date": "2026-10-10",
+      "descriptionLines": [
+        "INTEREST SAMPLE",
+        "NA1399611885(10OCT26)"
+      ],
+      "amountMinor": 1444675,
+      "balanceAfterMinor": 12003313,
+      "balancePrintedOnRow": true
+    },
+    {
+      "date": "2026-10-11",
+      "descriptionLines": [
+        "SALARY EXAMPLE CO LTD",
+        "NA1336247409(11OCT26)"
+      ],
+      "amountMinor": 821210,
+      "balanceAfterMinor": 12824523,
+      "balancePrintedOnRow": true
+    },
+    {
+      "date": "2026-10-12",
+      "descriptionLines": [
+        "INTEREST SAMPLE",
+        "NA1362611089(12OCT26)"
+      ],
+      "amountMinor": 541548,
+      "balanceAfterMinor": 13366071,
+      "balancePrintedOnRow": false
+    },
+    {
+      "date": "2026-10-12",
+      "descriptionLines": [
+        "FROM SAMPLE PERSON",
+        "NA1396030670(12OCT26)"
+      ],
+      "amountMinor": 979676,
+      "balanceAfterMinor": 14345747,
+      "balancePrintedOnRow": true
+    },
+    {
+      "date": "2026-10-14",
+      "descriptionLines": [
+        "INTEREST SAMPLE",
+        "NA1356520574(14OCT26)"
+      ],
+      "amountMinor": 44771,
+      "balanceAfterMinor": 14390518,
+      "balancePrintedOnRow": false
+    },
+    {
+      "date": "2026-10-14",
+      "descriptionLines": [
+        "ATM WITHDRAWAL TEST BRANCH",
+        "NA1320373850(14OCT26)"
+      ],
+      "amountMinor": -170708,
+      "balanceAfterMinor": 14219810,
+      "balancePrintedOnRow": false
+    },
+    {
+      "date": "2026-10-14",
+      "descriptionLines": [
+        "SALARY EXAMPLE CO LTD",
+        "NA1393402686(14OCT26)"
+      ],
+      "amountMinor": 394006,
+      "balanceAfterMinor": 14613816,
+      "balancePrintedOnRow": true
+    },
+    {
+      "date": "2026-10-15",
+      "descriptionLines": [
+        "ATM WITHDRAWAL TEST BRANCH",
+        "NA1326195342(15OCT26)"
+      ],
+      "amountMinor": -172400,
+      "balanceAfterMinor": 14441416,
+      "balancePrintedOnRow": true
+    },
+    {
+      "date": "2026-10-17",
+      "descriptionLines": [
+        "SALARY EXAMPLE CO LTD",
+        "NA1318046790(17OCT26)"
+      ],
+      "amountMinor": 1019014,
+      "balanceAfterMinor": 15460430,
+      "balancePrintedOnRow": false
+    },
+    {
+      "date": "2026-10-17",
+      "descriptionLines": [
+        "INTEREST SAMPLE",
+        "NA1398668905(17OCT26)"
+      ],
+      "amountMinor": 1171855,
+      "balanceAfterMinor": 16632285,
+      "balancePrintedOnRow": true
+    },
+    {
+      "date": "2026-10-19",
+      "descriptionLines": [
+        "SALARY EXAMPLE CO LTD",
+        "NA1305621424(19OCT26)"
+      ],
+      "amountMinor": 666851,
+      "balanceAfterMinor": 17299136,
+      "balancePrintedOnRow": false
+    },
+    {
+      "date": "2026-10-19",
+      "descriptionLines": [
+        "EPS PAYMENT TEST SHOP",
+        "NA1323766189(19OCT26)"
+      ],
+      "amountMinor": -153474,
+      "balanceAfterMinor": 17145662,
+      "balancePrintedOnRow": true
+    },
+    {
+      "date": "2026-10-20",
+      "descriptionLines": [
+        "INTEREST SAMPLE",
+        "NA1300108924(20OCT26)"
+      ],
+      "amountMinor": 124314,
+      "balanceAfterMinor": 17269976,
+      "balancePrintedOnRow": false
+    },
+    {
+      "date": "2026-10-20",
+      "descriptionLines": [
+        "FROM SAMPLE PERSON",
+        "NA1390915292(20OCT26)"
+      ],
+      "amountMinor": 859177,
+      "balanceAfterMinor": 18129153,
+      "balancePrintedOnRow": true
+    },
+    {
+      "date": "2026-10-21",
+      "descriptionLines": [
+        "INTEREST SAMPLE",
+        "NA1316773714(21OCT26)"
+      ],
+      "amountMinor": 1020366,
+      "balanceAfterMinor": 19149519,
+      "balancePrintedOnRow": false
+    },
+    {
+      "date": "2026-10-21",
+      "descriptionLines": [
+        "EPS PAYMENT TEST SHOP",
+        "NA1310529265(21OCT26)"
+      ],
+      "amountMinor": -176689,
+      "balanceAfterMinor": 18972830,
+      "balancePrintedOnRow": true
+    },
+    {
+      "date": "2026-10-22",
+      "descriptionLines": [
+        "SALARY EXAMPLE CO LTD",
+        "NA1351374930(22OCT26)"
+      ],
+      "amountMinor": 234514,
+      "balanceAfterMinor": 19207344,
+      "balancePrintedOnRow": true
+    }
+  ]
+}

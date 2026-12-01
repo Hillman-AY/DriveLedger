@@ -148,7 +148,7 @@ Write a short ADLC report after each milestone: what was tested, decisions made,
 
 ## 11. Open questions
 
-1. May we make **synthetic** test PDFs (fake data, same layout as each bank)? Real statements stay on your computer only. (Recommended: yes.)
-2. Can you share a longer Hang Seng sample? (More than one day, or more than one page. See ADLC-05.)
+1. Do the banks give PDF only, or CSV too? (The answer "No, only CSV" was not clear. We assume PDF.)
+2. (Answered) Synthetic test PDFs are approved and made. See ADLC-05 section 7.
 3. Should the Drive copy also be encrypted? (Default now: no.)
 4. Is Google Calendar plus `.ics` OK for reminders?

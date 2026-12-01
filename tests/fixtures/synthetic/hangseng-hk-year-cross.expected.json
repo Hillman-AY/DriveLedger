@@ -1,0 +1,138 @@
+{
+  "note": "All data is fake. Amounts are integer minor units (cents). Negative = money out. The multi-page layout is an ASSUMPTION until a real long statement is seen.",
+  "profile": "hangseng-hk-statement",
+  "currency": "HKD",
+  "statementDate": "2027-01-22",
+  "openingBalanceDate": "2026-12-22",
+  "openingBalanceMinor": 800000,
+  "closingBalanceMinor": 1552204,
+  "totalDepositsMinor": 2426469,
+  "totalWithdrawalsMinor": 1674265,
+  "pageCount": 1,
+  "ownerProtected": false,
+  "expect": {
+    "balanceCheck": "pass"
+  },
+  "transactions": [
+    {
+      "date": "2026-12-23",
+      "descriptionLines": [
+        "EPS PAYMENT TEST SHOP",
+        "NA1381671578(23DEC26)"
+      ],
+      "amountMinor": -231313,
+      "balanceAfterMinor": 568687,
+      "balancePrintedOnRow": true
+    },
+    {
+      "date": "2026-12-27",
+      "descriptionLines": [
+        "ATM WITHDRAWAL TEST BRANCH",
+        "NA1373495138(27DEC26)"
+      ],
+      "amountMinor": -222561,
+      "balanceAfterMinor": 346126,
+      "balancePrintedOnRow": false
+    },
+    {
+      "date": "2026-12-27",
+      "descriptionLines": [
+        "ATM WITHDRAWAL TEST BRANCH",
+        "NA1337559540(27DEC26)"
+      ],
+      "amountMinor": -92879,
+      "balanceAfterMinor": 253247,
+      "balancePrintedOnRow": true
+    },
+    {
+      "date": "2026-12-31",
+      "descriptionLines": [
+        "FPS PAYMENT TO SAMPLE",
+        "NA1328088159(31DEC26)"
+      ],
+      "amountMinor": -225670,
+      "balanceAfterMinor": 27577,
+      "balancePrintedOnRow": false
+    },
+    {
+      "date": "2026-12-31",
+      "descriptionLines": [
+        "FROM SAMPLE PERSON",
+        "NA1311059296(31DEC26)"
+      ],
+      "amountMinor": 598931,
+      "balanceAfterMinor": 626508,
+      "balancePrintedOnRow": true
+    },
+    {
+      "date": "2027-01-02",
+      "descriptionLines": [
+        "ATM WITHDRAWAL TEST BRANCH",
+        "NA1364403557(02JAN27)"
+      ],
+      "amountMinor": -252353,
+      "balanceAfterMinor": 374155,
+      "balancePrintedOnRow": false
+    },
+    {
+      "date": "2027-01-02",
+      "descriptionLines": [
+        "INTEREST SAMPLE",
+        "NA1333316206(02JAN27)"
+      ],
+      "amountMinor": 631446,
+      "balanceAfterMinor": 1005601,
+      "balancePrintedOnRow": true
+    },
+    {
+      "date": "2027-01-07",
+      "descriptionLines": [
+        "INTEREST SAMPLE",
+        "NA1339806493(07JAN27)"
+      ],
+      "amountMinor": 1097508,
+      "balanceAfterMinor": 2103109,
+      "balancePrintedOnRow": true
+    },
+    {
+      "date": "2027-01-11",
+      "descriptionLines": [
+        "EPS PAYMENT TEST SHOP",
+        "NA1364190089(11JAN27)"
+      ],
+      "amountMinor": -266575,
+      "balanceAfterMinor": 1836534,
+      "balancePrintedOnRow": true
+    },
+    {
+      "date": "2027-01-14",
+      "descriptionLines": [
+        "SALARY EXAMPLE CO LTD",
+        "NA1378678358(14JAN27)"
+      ],
+      "amountMinor": 98584,
+      "balanceAfterMinor": 1935118,
+      "balancePrintedOnRow": true
+    },
+    {
+      "date": "2027-01-19",
+      "descriptionLines": [
+        "FPS PAYMENT TO SAMPLE",
+        "NA1343198252(19JAN27)"
+      ],
+      "amountMinor": -127132,
+      "balanceAfterMinor": 1807986,
+      "balancePrintedOnRow": true
+    },
+    {
+      "date": "2027-01-21",
+      "descriptionLines": [
+        "FPS PAYMENT TO SAMPLE",
+        "NA1328880569(21JAN27)"
+      ],
+      "amountMinor": -255782,
+      "balanceAfterMinor": 1552204,
+      "balancePrintedOnRow": true
+    }
+  ]
+}

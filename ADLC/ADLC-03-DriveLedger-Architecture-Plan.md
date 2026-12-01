@@ -431,6 +431,6 @@ M1 builds the MVVM skeleton, the encrypted local database and the unlock screen.
 
 ## 17. Open questions
 
-1. May we make **synthetic** test PDFs (fake data, same layout as each bank)? Real statements stay on your computer only. (Recommended: yes.)
+1. Do the banks give PDF only, or CSV too? (The answer "No, only CSV" was not clear. We assume PDF.)
 2. Should the Drive copy also be encrypted? (Default: no, see section 6.1.)
 3. Is last-write-wins enough? (Assumed yes for one person. No conflict screen in version 1.)

@@ -102,4 +102,4 @@ DriveLedger is a **web app** to manage personal or household spending.
 
 ## 9. Open questions
 
-1. May we make **synthetic** test PDFs (fake data, same layout as each bank)? Real statements stay on your computer only. (Recommended: yes.)
+1. Do the banks give PDF only, or CSV too? (The answer "No, only CSV" was not clear. We assume PDF.)

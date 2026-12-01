@@ -1,0 +1,13 @@
+{
+  "name": "driveledger-synthetic-statements",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Makes fake bank statement PDFs (and expected results) for tests. No real data.",
+  "type": "module",
+  "scripts": {
+    "generate": "node generate.mjs"
+  },
+  "dependencies": {
+    "pdfkit": "^0.15.0"
+  }
+}
