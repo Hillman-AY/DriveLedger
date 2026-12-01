@@ -50,8 +50,12 @@ All design documents are in the [`ADLC/`](ADLC) folder. We use the Agent Develop
 | [ADLC-03 Architecture](ADLC/ADLC-03-DriveLedger-Architecture-Plan.md) | MVVM design, sync, import, security, decisions |
 | [ADLC-03a ER Diagram](ADLC/ADLC-03a-ER-Diagram.md) | Data model and data dictionary |
 | [ADLC-03b User Diagrams](ADLC/ADLC-03b-User-Diagrams.md) | Use cases, user flows, screens |
+| [ADLC-04 Deployment Runbook](ADLC/ADLC-04-Deployment-Runbook.md) | How to build, publish and hand over the project |
+| [ADLC Index](ADLC/README.md) and [STATUS](ADLC/STATUS.md) | Reading order and current progress |
 
 The diagrams use Mermaid. GitHub shows them automatically.
+
+**For AI agents and new developers:** start with [`AGENTS.md`](AGENTS.md), then read [`ADLC/STATUS.md`](ADLC/STATUS.md).
 
 ## Roadmap
 
